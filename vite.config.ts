@@ -13,6 +13,7 @@ export default defineConfig({
         news: 'news.html',
         newsArticle: 'news-2026-11-25.html',
         newsLogo: 'news-2026-11-26.html',
+        newsAI: 'news-2026-11-28.html',
       },
     },
   },

@@ -9,6 +9,7 @@ import {
   Video,
 } from 'lucide-react'
 import { Header } from '../components/Header'
+import { AiFigure } from '../components/AiFigures'
 import { LogoMark, LogoOrbits, LogoStar } from '../components/LogoMark'
 import { LogoAnatomy } from '../components/LogoAnatomy'
 import { NewsPicture } from '../components/NewsPicture'
@@ -140,13 +141,117 @@ function Block({ block }: { block: NewsBlock }) {
           id={block.id}
           className="mt-12 flex scroll-mt-24 items-baseline gap-3 border-t-2 border-line pt-5"
         >
-          <span className="display tabular text-[18px] font-black text-gold">
+          <span className="display tabular shrink-0 text-[18px] font-black text-gold">
             {block.number}
           </span>
-          <span className="display text-[clamp(24px,3vw,36px)] font-extrabold leading-tight">
-            {block.text}
+          <span className="min-w-0">
+            {block.en && (
+              <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-[0.16em] text-mute">
+                {block.en}
+              </span>
+            )}
+            <span className="display block text-[clamp(24px,3vw,36px)] font-extrabold leading-tight">
+              {block.text}
+            </span>
           </span>
         </h2>
+      )
+    case 'list':
+      return (
+        <ul className="my-6 space-y-3.5">
+          {block.items.map((item, index) => (
+            <li
+              key={index}
+              className="flex gap-3 text-[15.5px] leading-[1.9] text-bone/85"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-[0.7em] h-1.5 w-1.5 shrink-0 bg-gold"
+              />
+              <span>
+                {item.title && (
+                  <strong className="font-semibold text-bone">
+                    {item.title}
+                  </strong>
+                )}
+                {item.text}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )
+    case 'svg':
+      return (
+        <figure className="my-9">
+          <div className="overflow-hidden border-2 border-line bg-deep">
+            <AiFigure name={block.name} title={block.title} />
+          </div>
+          <figcaption className="mt-3 flex flex-col gap-1 border-l-2 border-gold pl-3 text-[12.5px] leading-relaxed text-mute sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <span>{block.caption}</span>
+            {block.credit && (
+              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-mute/70">
+                {block.credit}
+              </span>
+            )}
+          </figcaption>
+        </figure>
+      )
+    case 'flow':
+      return (
+        <div className="my-8 border-2 border-line bg-deep/40 p-5">
+          <ol className="flex flex-wrap items-stretch gap-y-3">
+            {block.items.map((step, index) => (
+              <li key={step} className="flex items-stretch">
+                <span className="flex items-center gap-2 border border-line px-3 py-2">
+                  <span className="font-mono text-[9.5px] text-gold">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="display text-[14px] font-extrabold leading-none">
+                    {step}
+                  </span>
+                </span>
+                {index < block.items.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="self-center px-1.5 text-gold"
+                  >
+                    →
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+          {block.note && (
+            <p className="mt-4 border-l-2 border-gold pl-3 text-[12px] leading-relaxed text-mute">
+              {block.note}
+            </p>
+          )}
+        </div>
+      )
+    case 'refs':
+      return (
+        <section className="mt-12 border-t-2 border-line pt-6">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-gold">
+            {block.title}
+          </p>
+          {block.note && (
+            <p className="mt-2 text-[12px] leading-relaxed text-mute">
+              {block.note}
+            </p>
+          )}
+          <ol className="mt-5 space-y-3">
+            {block.items.map((item) => (
+              <li key={item.id} className="flex gap-3">
+                <span className="mt-px shrink-0 font-mono text-[10px] text-gold">
+                  [{item.id}]
+                </span>
+                <span className="break-words text-[12.5px] leading-relaxed text-mute">
+                  {item.text}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
       )
     case 'quote':
       return (

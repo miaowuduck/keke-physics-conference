@@ -8,7 +8,10 @@ import { LogoOrbits, LogoStar } from './LogoMark'
 const EVENT_HOURS = 4
 
 export function Countdown() {
-  const target = useMemo(() => Date.parse(site.dateISO), [])
+  const target = useMemo(() => {
+    const parsed = Date.parse(site.dateISO)
+    return Number.isNaN(parsed) ? null : parsed
+  }, [])
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -16,10 +19,12 @@ export function Countdown() {
     return () => window.clearInterval(timer)
   }, [])
 
-  const diff = target - now
-  const eventEnd = target + EVENT_HOURS * 60 * 60 * 1000
-  const live = now >= target && now < eventEnd
-  const ended = now >= eventEnd
+  const hasDate = target !== null
+  const targetMs = target ?? 0
+  const diff = targetMs - now
+  const eventEnd = targetMs + EVENT_HOURS * 60 * 60 * 1000
+  const live = hasDate && now >= targetMs && now < eventEnd
+  const ended = hasDate && now >= eventEnd
 
   const totalSeconds = Math.max(0, Math.floor(diff / 1000))
   const cells = [
@@ -30,6 +35,7 @@ export function Countdown() {
   ]
 
   const startCalendar = () => {
+    if (target === null) return
     const end = new Date(target + EVENT_HOURS * 60 * 60 * 1000).toISOString()
     downloadIcs({
       title: `${site.nameZh} 2027 · ${site.editionZh}`,
@@ -40,6 +46,14 @@ export function Countdown() {
       filename: 'keke-physics-night-2027.ics',
     })
   }
+
+  const statusLabel = !hasDate
+    ? '活动时间待定'
+    : live
+      ? '第三届奇妙夜，正在进行'
+      : ended
+        ? '第三届奇妙夜，已落幕'
+        : '距离第三届奇妙夜'
 
   return (
     <section
@@ -57,18 +71,16 @@ export function Countdown() {
             COUNTDOWN
           </p>
           <p className="display mt-2 text-[26px] font-extrabold leading-none">
-            {live
-              ? '第三届奇妙夜，正在进行'
-              : ended
-                ? '第三届奇妙夜，已落幕'
-                : '距离第三届奇妙夜'}
+            {statusLabel}
           </p>
           <p className="mt-2 font-mono text-[12px] tracking-[0.08em] text-mute">
-            {site.dateLong} · {site.venue}
+            {hasDate
+              ? `${site.dateLong} · ${site.venue}`
+              : '具体时间与地点以组委会后续通知为准'}
           </p>
         </div>
 
-        {!live && !ended && (
+        {hasDate && !live && !ended && (
           <div
             className="grid shrink-0 grid-cols-4 gap-2 sm:gap-4"
             aria-live="off"
@@ -90,14 +102,27 @@ export function Countdown() {
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={startCalendar}
-          className="btn-outline h-11 shrink-0 px-4 text-[13px]"
-        >
-          <CalendarPlus size={16} strokeWidth={1.75} />
-          添加到日历
-        </button>
+        {!hasDate && (
+          <div className="shrink-0 border-2 border-line px-5 py-4 lg:max-w-[320px]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+              TIME TBA
+            </p>
+            <p className="mt-2 text-[13px] leading-relaxed text-mute">
+              时间确定后，这里会更新倒计时。报名仍在进行，截止 12 月 4 日 20:00。
+            </p>
+          </div>
+        )}
+
+        {hasDate && (
+          <button
+            type="button"
+            onClick={startCalendar}
+            className="btn-outline h-11 shrink-0 px-4 text-[13px]"
+          >
+            <CalendarPlus size={16} strokeWidth={1.75} />
+            添加到日历
+          </button>
+        )}
       </div>
     </section>
   )

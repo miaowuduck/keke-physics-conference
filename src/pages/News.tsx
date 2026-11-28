@@ -93,7 +93,7 @@ export function News() {
                         Third edition
                       </p>
                       <p className="display mt-1 text-[20px] font-extrabold leading-none">
-                        2026.12.26
+                        时间待定
                       </p>
                     </div>
                   </div>

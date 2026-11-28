@@ -103,12 +103,12 @@ export const site = {
   year: 2027,
   editionNo: '03',
   editionZh: '第三届',
-  dateISO: '2026-12-26T19:00:00+08:00',
-  dateLabel: '2026.12.26',
-  dateLong: '2026 年 12 月 26 日（周六）19:00',
-  venue: '上海交通大学致远学院 204-ClassIn 全球教室',
-  address: '上海市闵行区东川路 800 号 上海交通大学',
-  online: '腾讯会议 · 会议号会前公布',
+  dateISO: '',
+  dateLabel: '待定',
+  dateLong: '时间待定',
+  venue: '地点待定',
+  address: '具体地点待定',
+  online: '线上参会方式待定',
   email: 'phyconf@163.com',
   registrationUrl: 'https://v.wjx.cn/vm/Y0QyiiI.aspx',
   registrationDeadlineISO: '2026-12-04T20:00:00+08:00',
@@ -134,13 +134,13 @@ export const nav = [
 ]
 
 export const hero = {
-  meta: ['N°03 — 第三届 · 物理 · 夜谈', '2026.12.26 周六', '上海交通大学'],
+  meta: ['N°03 — 第三届 · 物理 · 夜谈', '时间待定', '地点待定'],
   kicker: 'THIRD EDITION · 2027',
   word: 'KEKE PHYSICS',
   titleZh: '咯咯物理奇妙夜',
   titleEn: 'Keke Physics Night 2027',
   intro:
-    '第三届奇妙夜。一个晚上，把量子、天体、光子与凝聚态带到同一间教室——专业，但不失风趣。',
+    '第三届奇妙夜。一个晚上，把量子、天体、光子与凝聚态带到一起——专业，但不失风趣。',
   primary: { label: '报名参会', href: site.registrationUrl },
   secondary: { label: '查看三年议程', href: './schedule.html' },
   stats: [
@@ -152,14 +152,14 @@ export const hero = {
 }
 
 export const marquee = [
-  '2026.12.26',
-  '致远学院 204',
+  '时间待定',
+  '地点待定',
   '第三届',
   '量子计算',
   '天体物理',
   '光子学',
   '凝聚态',
-  '线上同步',
+  '线上参会待定',
   '免费参会',
   '专业而不失风趣',
 ]
@@ -167,7 +167,7 @@ export const marquee = [
 export const about = {
   eyebrow: 'ABOUT THE NIGHT',
   statement:
-    '“咯咯物理奇妙夜”是致远物理咯咯主办的年度学术盛会。2024 年，我们点亮第一次；2025 年，第二次共振；2026 年 12 月 26 日，第三届将在同一间教室发生。',
+    '“咯咯物理奇妙夜”是致远物理咯咯主办的年度学术盛会。2024 年，我们点亮第一次；2025 年，第二次共振；第三届的具体时间与地点待定，但第三次相聚不会缺席。',
   statement2:
     '我们彼此以“咯咯”相称——这既是身份的标记，也是对学术初心的温柔致敬：在好奇心的引力场里，持续探索、持续发声。',
   label: 'WHY COME',
@@ -178,7 +178,7 @@ export const about = {
     },
     {
       title: '一个夜晚',
-      body: '线下在致远学院 204，线上同步腾讯会议。报告之间有中场休息，也有足够长的自由讨论——问题不必等到散场。',
+      body: '线下会场与线上参会方式待定，确定后第一时间公布。报告之间有中场休息，也有足够长的自由讨论——问题不必等到散场。',
     },
     {
       title: '专业而风趣',
@@ -191,11 +191,11 @@ export const thisYear = {
   eyebrow: 'THE 2027 NIGHT',
   title: '第三届，第三次共振。',
   intro:
-    '2026 年 12 月 26 日，周六，19:00。上海交通大学致远学院 204-ClassIn 全球教室；线上腾讯会议同步。免费参会，需提前报名。',
+    '具体时间、地点与线上参会方式待定，确定后会在网站和公众号公布。活动免费，需提前报名。',
   facts: [
-    { icon: 'calendar', label: '时间', value: '2026.12.26 周六 19:00' },
-    { icon: 'map', label: '线下', value: '致远学院 204-ClassIn 全球教室' },
-    { icon: 'online', label: '线上', value: '腾讯会议（会前公布）' },
+    { icon: 'calendar', label: '时间', value: '待定' },
+    { icon: 'map', label: '线下', value: '地点待定' },
+    { icon: 'online', label: '线上', value: '待定（会前公布）' },
     { icon: 'ticket', label: '参会', value: '免费 · 需提前报名' },
   ],
   timeline: [
@@ -205,14 +205,14 @@ export const thisYear = {
       body: '开放报告申报与参会意向登记，确定大致的主题分布。',
     },
     {
-      date: '12 月上旬',
+      date: '待定',
       title: '议程公布',
       body: '确认报告顺序、时长与线上会议号，并在网站更新。',
     },
     {
-      date: '12.26',
+      date: '待定',
       title: '第三届奇妙夜',
-      body: '19:00 开场。报告、中场休息与自由讨论，预计持续到深夜。',
+      body: '具体时间与开场安排以组委会后续通知为准。',
     },
   ],
   cta: { label: '报名参会', href: site.registrationUrl },
@@ -561,15 +561,16 @@ export const editions: Edition[] = [
     label: '第三届 · 2027',
     short: '第三届',
     status: 'upcoming',
-    dateISO: '2026-12-26T19:00:00+08:00',
-    dateLabel: '2026.12.26',
-    dateLong: '2026 年 12 月 26 日（周六）19:00',
-    venue: '致远学院 204-ClassIn 全球教室',
-    online: '腾讯会议 · 会议号会前公布',
-    intro: '议程正在征集中。报告申报与参会报名同步开放。',
-    stats: { talks: 0, span: '19:00 开始', topics: '征集中' },
+    dateISO: '',
+    dateLabel: '时间待定',
+    dateLong: '时间待定',
+    venue: '地点待定',
+    online: '线上方式待定',
+    intro:
+      '议程正在征集中。报告申报与参会报名同步开放；具体时间与地点待定。',
+    stats: { talks: 0, span: '时间待定', topics: '征集中' },
     highlights: [
-      '第三届，第一次在 12 月下旬相聚',
+      '第三届，具体时间与地点待定',
       '线下 + 线上同步',
       '报告申报与议程编排进行中',
     ],
@@ -620,7 +621,7 @@ export const editions: Edition[] = [
 ]
 
 export const schedulePage = {
-  meta: ['咯咯物理奇妙夜', '2026.12.26', '所有时间为北京时间'],
+  meta: ['咯咯物理奇妙夜', '时间待定', '往届时间为北京时间'],
   kicker: 'THREE YEARS',
   word: 'AGENDA',
   titleZh: '议程',
@@ -636,21 +637,18 @@ export const schedulePage = {
 }
 
 export const venue = {
+  tbd: true,
   eyebrow: 'VENUE & ONLINE',
-  name: '致远学院 204-ClassIn 全球教室',
-  room: '204',
-  roomLabel: '致远学院 · ClassIn 全球教室',
-  address: '上海市闵行区东川路 800 号 · 上海交通大学',
+  name: '地点待定',
+  room: '待定',
+  roomLabel: '会场信息待定',
+  address: '具体地点待定',
   intro:
-    '线下在闵行校区致远学院 204，一间可以坐满人的全球教室；线上通过腾讯会议同步。第一次来也没关系，校门口到教室一路都有指示。',
+    '本届活动的具体会场与线上参会方式尚在确认中，确定后会在网站和公众号公布。第一次来也没关系，我们会提供入校与到场指引。',
   rows: [
     {
-      icon: 'train',
-      text: '地铁 5 号线东川路站，步行或骑行入校',
-    },
-    {
       icon: 'map',
-      text: '闵行校区南门（东川路）进入，沿指示牌前往致远学院',
+      text: '具体会场确定后，将公布入校路线与签到方式',
     },
     {
       icon: 'accessibility',
@@ -658,17 +656,8 @@ export const venue = {
     },
   ],
   onlineLabel: '线上参会',
-  onlineValue: '腾讯会议 · 会议号与密码会前在网站和公众号公布',
-  mapLinks: [
-    {
-      label: '高德地图',
-      href: 'https://uri.amap.com/search?keyword=%E4%B8%8A%E6%B5%B7%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E8%87%B4%E8%BF%9C%E5%AD%A6%E9%99%A2&city=310000&view=map&callnative=0',
-    },
-    {
-      label: 'OpenStreetMap',
-      href: 'https://www.openstreetmap.org/search?query=%E4%B8%8A%E6%B5%B7%E4%BA%A4%E9%80%9A%E5%A4%A7%E5%AD%A6%E8%87%B4%E8%BF%9C%E5%AD%A6%E9%99%A2',
-    },
-  ],
+  onlineValue: '线上参会方式与会议号将在会前公布',
+  mapLinks: [] as { label: string; href: string }[],
 }
 
 export type TierAction = 'register' | 'mail'
@@ -694,7 +683,7 @@ export const tiers: {
     tag: '推荐',
     tone: 'gold',
     desc: '现场座位 · 中场茶歇 · 自由讨论',
-    detail: '致远学院 204-ClassIn 全球教室，19:00 开始。问卷截止 2026.12.04 20:00。',
+    detail: '具体时间与地点待定，确定后公布。问卷截止 2026.12.04 20:00。',
     cta: '填写报名问卷',
     action: 'register',
     featured: true,
@@ -706,8 +695,8 @@ export const tiers: {
     price: 'FREE',
     tag: '待公布',
     tone: 'volt',
-    desc: '腾讯会议同步 · 会前公布会议号',
-    detail: '会议号与密码将在会前通过网站和公众号公布。',
+    desc: '线上同步 · 会前公布参会方式',
+    detail: '线上参会方式与会议号将在会前通过网站和公众号公布。',
     cta: '邮件咨询',
     action: 'mail',
     subject: '线上参会咨询 - 2027 咯咯物理奇妙夜',
@@ -847,7 +836,7 @@ export const faq = [
   },
   {
     q: '线上怎么参加？',
-    a: '使用腾讯会议同步参会。会议号与密码会在会前公布在网站和公众号；无需安装额外软件。',
+    a: '线上参会方式与会议号会在会前公布在网站和公众号；届时按公布的方式参加即可。',
   },
   {
     q: '报告多长？',
@@ -863,7 +852,7 @@ export const faq = [
   },
   {
     q: '地点和无障碍支持？',
-    a: '致远学院 204-ClassIn 全球教室。如需无障碍、特殊饮食或其他支持，请提前邮件联系，我们会尽量安排。',
+    a: '具体会场待定，确定后会在网站和公众号公布。如需无障碍、特殊饮食或其他支持，请提前邮件联系，我们会尽量安排。',
   },
 ]
 
@@ -875,7 +864,7 @@ export const cta = {
 }
 
 export const footer = {
-  tagline: '2026.12.26 · 致远学院 204 · 上海交通大学',
+  tagline: '时间待定 · 地点待定 · 免费参会',
   organizer: '主办：上海交通大学物理学院 / 致远学院 · 致远物理咯咯',
   columns: [
     {

@@ -24,9 +24,46 @@ const wideImage = (
   height: 1024,
 })
 
+const articleImage = (
+  name: string,
+  width: number,
+  height: number,
+  sizes = '(max-width: 640px) 100vw, (max-width: 1200px) 92vw, 900px',
+) => ({
+  src: `./images/news/${name}.jpg`,
+  avifSrcSet: `./images/news/${name}-640.avif 640w, ./images/news/${name}-960.avif 960w, ./images/news/${name}-${width}.avif ${width}w`,
+  webpSrcSet: `./images/news/${name}-640.webp 640w, ./images/news/${name}-960.webp 960w, ./images/news/${name}-${width}.webp ${width}w`,
+  sizes,
+  width,
+  height,
+})
+
+export type AiFigureName =
+  | 'narrow-peak'
+  | 'orbit'
+  | 'five-laws'
+  | 'mdl'
+  | 'zeta'
+  | 'verifier'
+
 export type NewsBlock =
   | { type: 'p'; text: string }
-  | { type: 'h2'; number: string; text: string; id: string }
+  | { type: 'h2'; number: string; text: string; id: string; en?: string }
+  | { type: 'list'; items: { title?: string; text: string }[] }
+  | { type: 'flow'; items: string[]; note?: string }
+  | {
+      type: 'svg'
+      name: AiFigureName
+      title: string
+      caption: string
+      credit?: string
+    }
+  | {
+      type: 'refs'
+      title: string
+      note?: string
+      items: { id: string; text: string }[]
+    }
   | { type: 'quote'; text: string; cite?: string }
   | { type: 'figure'; image: NewsImage; wide?: boolean }
   | { type: 'facts'; title: string; items: { label: string; value: string }[] }
@@ -102,7 +139,7 @@ export const registrationNews: NewsArticle = {
   title: '咯咯物理奇妙夜报名启动预热',
   titleLines: ['咯咯物理奇妙夜', '报名启动预热'],
   deck:
-    '第三届定档 12 月 26 日。一个夜晚，把量子、天体、光子与凝聚态带到同一间教室——参会报名与报告申报同步开放。',
+    '第三届的具体时间与地点待定。一个夜晚，把量子、天体、光子与凝聚态带到一起——参会报名与报告申报同步开放。',
   byline: '致远物理咯咯 编辑部',
   readTime: '约 6 分钟',
   hero: {
@@ -112,17 +149,17 @@ export const registrationNews: NewsArticle = {
     ),
     alt: '夜晚的阶梯教室里，屏幕亮着金色徽记，台下坐满学生',
     caption:
-      '夜幕下的报告厅被改造成“物理之夜”。第三届将继续采用线下与线上同步的方式，预计持续至深夜。',
+      '夜幕下的报告厅被改造成“物理之夜”。第三届计划继续采用线下与线上同步的方式，具体会场与线上方式待定。',
     credit: '插画：致远物理咯咯',
   },
   lead: [
-    '11 月 25 日，第三届咯咯物理奇妙夜（Keke Physics Night 2027）组委会宣布，本届活动定于 2026 年 12 月 26 日（周六）19:00 在上海交通大学致远学院 204-ClassIn 全球教室举行，并通过腾讯会议线上同步。参会报名与报告申报通道即日起开放，报名问卷将于 12 月 4 日 20:00 截止。',
+    '11 月 25 日，第三届咯咯物理奇妙夜（Keke Physics Night 2027）组委会宣布，参会报名与报告申报通道即日起开放，报名问卷将于 12 月 4 日 20:00 截止。本届活动的具体时间、地点与线上参会方式待定，确定后将在网站与公众号公布。',
     '这是致远物理咯咯主办的年度学术夜谈第三次举办。活动免费，主要面向物理方向学生与青年研究者，也欢迎其他方向感兴趣的听众；议题覆盖量子计算与模拟、天体物理、光子学、凝聚态与统计，以及交叉与趣谈。',
   ],
   keyFacts: [
-    { label: '活动时间', value: '2026.12.26 周六 19:00' },
-    { label: '线下地点', value: '致远学院 204-ClassIn 全球教室' },
-    { label: '线上参会', value: '腾讯会议 · 会前公布会议号' },
+    { label: '活动时间', value: '待定' },
+    { label: '线下地点', value: '地点待定' },
+    { label: '线上参会', value: '待定 · 会前公布' },
     { label: '报名截止', value: '2026.12.04 周五 20:00' },
   ],
   blocks: [
@@ -267,7 +304,7 @@ export const registrationNews: NewsArticle = {
     },
     {
       type: 'timeline',
-      title: '从现在到 12 月 26 日',
+      title: '从现在到第三届',
       items: [
         {
           date: '11.25',
@@ -281,21 +318,21 @@ export const registrationNews: NewsArticle = {
           body: '20:00 关闭问卷，统计人数与报告意向。',
         },
         {
-          date: '12 月上旬',
+          date: '待定',
           title: '议程公布',
           body: '确认报告顺序、时长与线上会议号。',
         },
         {
-          date: '12.26',
+          date: '待定',
           title: '第三届奇妙夜',
-          body: '19:00 开场，报告、中场与自由讨论。',
+          body: '具体时间与开场安排以组委会后续通知为准。',
         },
       ],
     },
     {
       type: 'p',
       text:
-        '组委会计划于 12 月上旬确认议程，并通过会议官网与公众号公布报告顺序、线上会议号及参会提醒。最终时间、地点与议程以官方发布为准。',
+        '具体时间与地点确定后，组委会将通过会议官网与公众号公布报告顺序、线上会议号及参会提醒。最终时间、地点与议程以官方发布为准。',
     },
     {
       type: 'h2',
@@ -334,9 +371,9 @@ export const registrationNews: NewsArticle = {
       type: 'figure',
       image: {
         ...wideImage('venue-night'),
-        alt: '夜晚的致远学院教学楼，窗内透出暖光',
+        alt: '夜晚的教学楼，窗内透出暖光',
         caption:
-          '本届仍在致远学院 204-ClassIn 全球教室举行，线上通过腾讯会议同步。',
+          '本届具体会场与线上参会方式待定，确定后将在官网与公众号公布。',
         credit: '插画：致远物理咯咯',
       },
     },
@@ -718,7 +755,616 @@ export const logoNews: NewsArticle = {
   tags: ['设计', '徽章', '视觉识别', '旧稿', '第三届'],
 }
 
-export const newsArticles: NewsArticle[] = [logoNews, registrationNews]
+export const aiNews: NewsArticle = {
+  slug: '2026-11-28-ai-newton',
+  href: './news-2026-11-28.html',
+  kind: 'announcement',
+  dateISO: '2026-11-28T10:00:00+08:00',
+  dateLabel: '2026.11.28',
+  dateDisplay: '2026 年 11 月 28 日',
+  category: '活动预热',
+  kicker: 'THIRD EDITION · 活动预热',
+  title: 'AI 会取代物理学家吗？',
+  titleLines: ['AI 会取代', '物理学家吗？'],
+  deck:
+    '黎曼猜想都被写进 Lean 代码了，物理学家还能端稳这碗饭吗？从 AI-Newton 的 46 个模拟实验出发，把“做物理”拆成定问题、找定律、过实验、让同行签字四步，看看机器冲到了哪一步。',
+  byline: '致远物理咯咯',
+  readTime: '约 18 分钟',
+  hero: {
+    ...articleImage(
+      'ai-hero',
+      1240,
+      827,
+      '(max-width: 640px) 100vw, (max-width: 1200px) 92vw, 1360px',
+    ),
+    alt: '夜色中，一名研究者背对镜头望向窗外盘旋的发光数据带，桌上的破壳小鸡抬头仰望',
+    caption:
+      '当机器开始从模拟数据中重新发现定律，物理学家的工作被重新摆上台面。插画为示意，不是论文原图。',
+    credit: '插画：致远物理咯咯设计组',
+  },
+  lead: [
+    '2026 年 11 月 20 日，很多做理论和基础科研的人心里大概都咯噔了一下。Anthropic 的 Levent Alpöge 贴出一份只有四页的说明，第一句话平静得让人后背发凉：“我相信，在与 Claude 的合作下，我找到了黎曼猜想的一个证明。”',
+    '这份证明的主体不是传统论文，而是约 1700 万行 Lean 代码。第二天，Lean/Mathlib 社区确认代码能正常编译、命题陈述也没错；几天后，有人把它压缩到了 7.6 万行。Clay 数学研究所尚未改口，同行评议也远未结束，但信号已经足够刺眼。同一天，斯坦福的 Ravi Vakil 贴出了另一份完全由人类独立完成的证明，作者 Alessandro Masullo 在引言里写道：“We are still here. We are very much alive. We are not going anywhere.”',
+    '那物理学呢？2025 年中国物理奥林匹克理论题，AI 系统 LOCA 考到 313/320；天气预报与蛋白质结构预测早已是神经网络的天下。在更核心的“发现物理定律”上，北京大学马滟青团队的 AI-Newton 在 2025 年 11 月登上 Nature 新闻，2026 年 11 月正式发表于 Physical Review Research——喂给它 46 个带噪声的经典力学模拟实验，它自己重新找出了牛顿第二定律、能量守恒和万有引力。',
+    '就连咯咯物理奇妙夜也能看到这条加速线：2024 年 12 月第一届时，吴尔杰讲的是《关于科研的人工智能》；一年后第二届，王若丞讲《QuanONet：用于微分方程求解的量子神经算子》。短短两年，AI 在物理里的角色已经从“帮我跑个数值计算”，一路狂奔到了“帮我猜物理定律”。',
+    '先别急着焦虑，也别急着拿“AI 没有灵魂”来自我安慰。物理系的人讨论问题，最好还是把黑箱拆开看。顺着 AI-Newton 和 2026 年一批前沿科学 AI 的实测结果，我们可以把“做物理”拆成四个环环相扣的环节——定问题、找定律、过实验、让同行签字——一层一层对账，看看机器到底冲到了哪一步，又卡死在了哪一道墙前。',
+  ],
+  keyFacts: [
+    { label: '模拟实验', value: '46 个 · 含约 1% 噪声' },
+    { label: '黎曼猜想事件', value: '约 1700 万行 Lean 代码' },
+    { label: 'LOCA 奥赛成绩', value: '313 / 320' },
+    { label: 'AI 研究想法', value: '18% 匹配人类水平' },
+  ],
+  blocks: [
+    {
+      type: 'h2',
+      number: '01',
+      en: 'THE GRID',
+      id: 'grid',
+      text: 'AI-Newton 很强，但它拿到的是一张画好格子的试卷',
+    },
+    {
+      type: 'p',
+      text:
+        '先给 AI-Newton 一句公道话：它真不是以前那种拿曲线硬凑数据的低级拟合工具。',
+    },
+    {
+      type: 'p',
+      text:
+        '它最漂亮的设计，是把“物理概念”做成了理论库里可以反复调用的积木[5]。比如，它知道把位置对时间的变化定义成速度，也知道质量既可以用弹簧挂重物的静态伸长来量，也可以用水平振动的惯性来量[5]。在具体推进时，它先从自由落体里揪出重力加速度，在弹性碰撞里发现动能守恒；等把动能守恒套到弹簧振子上撞了墙，它就引入弹性势能、重力势能、引力势能，一步步拼出完整的能量守恒[5]。',
+    },
+    {
+      type: 'timeline',
+      title: '能量守恒不是一次跳出来的',
+      items: [
+        {
+          date: '01',
+          title: '弹性碰撞',
+          body: '在碰撞数据里发现动能守恒。',
+        },
+        {
+          date: '02',
+          title: '套到弹簧',
+          body: '动能不守恒，原有规律失败。',
+        },
+        {
+          date: '03',
+          title: '补弹性势能',
+          body: '弹簧振子重新恢复守恒。',
+        },
+        {
+          date: '04',
+          title: '补重力 / 引力势能',
+          body: '拼成完整的能量守恒。',
+        },
+      ],
+    },
+    {
+      type: 'p',
+      text:
+        '平均跑上 48 小时、最多尝试 1200 次，它能自己攒出约 90 个概念和几十条一般定律，甚至能顺着两条不同的实验路径分别定义引力质量和惯性质量，再验证两者的数值相等[5]。',
+    },
+    {
+      type: 'figure',
+      image: {
+        ...articleImage('ai-concept', 1240, 827),
+        alt: '数十个经典力学实验装置的光线汇聚到中央发光的立方体概念库，右下角站着破壳小鸡',
+        caption:
+          '46 个模拟实验被吸进一个概念库。插画为示意，不是论文原图。',
+        credit: '插画：致远物理咯咯设计组',
+      },
+    },
+    {
+      type: 'p',
+      text:
+        '光听这段描述，确实挺唬人的，难怪当时舆论一度炒作它“自学了 300 年物理”[6]。但只要你翻开论文仔细看设定——或者留意一下作者自己悄悄改掉的措辞（预印本里写的还是“significant advance”，到了正式发表版改成了克制得多的“a proof-of-concept step”[5]）——你就会发现事情没那么玄乎。',
+    },
+    {
+      type: 'p',
+      text:
+        '我们不妨做个代入感强一点的对比。假如把同样的 46 个经典力学实验（自由落体、弹簧振子、单摆、斜面、碰撞、多体耦合，数据由微分方程生成并加上约 1% 的高斯噪声）交给一个刚进组的物理博士后，他第一反应绝对不会是打开符号回归软件，而是会先皱着眉头问一串基础问题：',
+    },
+    {
+      type: 'list',
+      items: [
+        { text: '这个系统的自由度有几个，哪些坐标可以解耦？' },
+        {
+          text:
+            '时间怎么同步、长度怎么标定，弹簧本身的质量和空气阻力到底算不算？',
+        },
+        {
+          text: '数据里的毛刺是随机白噪声，还是藏着系统偏差？',
+        },
+        {
+          text: '系统有没有明显的对称性，对应什么守恒量？',
+        },
+        {
+          text:
+            '写出来的模型在什么极限下会失效，拿哪个实验能一刀劈开两个竞争假说？',
+        },
+      ],
+    },
+    {
+      type: 'p',
+      text:
+        '做过科研的人都懂，把这几个问题理顺了，整项研究其实已经完成了一大半。可 AI-Newton 根本不需要面对这些：物体种类、几何关系、时空坐标、无摩擦假设、二阶微分方程的形式，全都是人类提前打包喂给它的[5]。',
+    },
+    {
+      type: 'p',
+      text:
+        '里面甚至藏着一个让实验物理人会心一笑的细节：刚才说它“重新验证了引力质量和惯性质量相等”，听起来像模像样，可模拟器里每个小球压根就只设了一个质量参数[5]。历史上真正的 Eötvös 实验之所以伟大，是因为它在拿不同材质、不同成分的物体死磕两者的微小差异；而 AI-Newton 只是把数据生成器里早被写死的等式，又倒腾出来验了一遍[5]。',
+    },
+    {
+      type: 'p',
+      text:
+        '说白了，所谓的“零先验”，只是没给变量贴中文或英文标签，底层的物理世界结构早就由人搭好了。这也解释了为什么现在很多物理 AI 在公开数据集上跑得飞快——比如 π-former 提前学了 1,288 个现成的无量纲群，UNIDE 的候选库也是人挑好的[7][8]。一旦你在 SIRBench 这种反事实测试里把变量的密码表换掉，同一批模型的准确率立刻从 43.81% 暴跌到 5%–12%[9]。搜索方程本身早就廉价了，真正值钱的是人类帮它把可行域压小了无数倍。',
+    },
+    {
+      type: 'p',
+      text:
+        '更要命的是，一旦没人把“46 个实验”打包递到嘴边，AI 根本不知道该去研究什么。',
+    },
+    {
+      type: 'p',
+      text:
+        'Cang 做过一个非常扎心的窄峰实验：在一个三变量系统里，研究者故意在初始数据之外藏了一个只有 7% 宽的窄峰，然后让前沿 AI 智能体跑 32 轮闭环实验去把它找出来[10]。结果呢？越依赖“模型分歧”来做决策的智能体死得越惨——GPT-6.1-Sol 32 轮里只误打误撞进了 1 次峰，彻底解出 0 次，表现甚至不如纯随机乱撞[10]。',
+    },
+    {
+      type: 'svg',
+      name: 'narrow-peak',
+      title: '窄峰实验：32 轮闭环搜索盲区中的窄峰',
+      caption:
+        '窄峰实验：32 轮闭环，Sonnet 19/32 进峰、GPT 1/32。数据据 Cang（2026），曲线与点位为示意。',
+      credit: '图表：致远物理咯咯',
+    },
+    {
+      type: 'p',
+      text:
+        '道理很简单，模型分歧只会把你一次次拽回它已经看见的区域，而真正的新物理往往藏在盲区里。IdeaTaste 的统计也印证了这一点：让大模型拿着 2025 年的文献去提 2026 年的研究提案，九万多份提案里，想法匹配人类水平的只有 18%，而且模型有一种极其顽固的“贪大病”，总爱把课题往大里吹，却挑不出那个最锋利的切口[11]。',
+    },
+    {
+      type: 'quote',
+      text:
+        '只要物理学家把舞台搭好、把问题框死，AI 已经是极其凶猛的“公式收割机”；但决定“哪个问题值得花三年时间去测”，现在还轮不到它。',
+      cite: '第一节小结',
+    },
+    {
+      type: 'h2',
+      number: '02',
+      en: 'FIT VS UNDERSTANDING',
+      id: 'fit',
+      text: '公式写对了、预测拉满了，为什么还是不算“懂物理”？',
+    },
+    {
+      type: 'p',
+      text:
+        '退一步讲，哪怕问题由人来定，如果 AI 能在给定系统里把轨迹预测得丝毫不差、甚至吐出一堆拟合完美的公式，我们是不是就可以放心退居二线了？',
+    },
+    {
+      type: 'p',
+      text:
+        '真不行。因为在物理学里，“算得准”和“搞懂了”之间隔着一道深沟。',
+    },
+    {
+      type: 'p',
+      text:
+        'Vafa 等人做过一个特别干净的实验，几乎把这层窗户纸捅穿了。他们拿 1000 万条模拟太阳系轨道、200 亿个 token，训了一个 109M 参数的 Transformer 去预测行星下一时刻的位置[12]。结果惊人地好：轨迹预测的 R² 超过了 0.9999，哪怕拉很长的轨道也稳如泰山[12]。按理说，这模型怎么着也该领悟万有引力了吧？',
+    },
+    {
+      type: 'svg',
+      name: 'orbit',
+      title: '轨道预测：R² > 0.9999',
+      caption:
+        '109M 参数 Transformer 的轨道预测，R² > 0.9999。曲线为示意，不是论文原图。',
+      credit: '图表：致远物理咯咯',
+    },
+    {
+      type: 'p',
+      text:
+        '研究者接着用探针去查它的内部状态，让它顺手预测行星受到的“力”，再对结果做符号回归[12]。画面瞬间崩坏：五个星系样本，吐出了五条互相打架的“引力定律”，没有一条是牛顿万有引力[12]。',
+    },
+    {
+      type: 'svg',
+      name: 'five-laws',
+      title: '五个样本对“力”做符号回归，得到五条互不相同的定律',
+      caption:
+        '同一模型对“力”做符号回归，五个样本给出五条互不相同的定律。曲线为示意。',
+      credit: '图表：致远物理咯咯',
+    },
+    {
+      type: 'p',
+      text:
+        '这个模型只是把自己练成了一个超级开普勒——它把轨道序列的统计规律压进了一堆针对当前任务的启发式技巧里，却压根没把“力”抽象成一个能迁移到新任务里的物理概念。换个场景，这套本事就散架了。',
+    },
+    {
+      type: 'p',
+      text:
+        '这种“表面学霸、内里死记硬背”的现象，在现在的科学 AI 里非常普遍。Mao 和 Zou 用最小描述长度去审计一个号称能自我改进的科学系统，结果发现它产出的 252 条“发现”里，有 216 条（86%）连数据压缩率都没超过 1——换句话说，绝大多数所谓新规律，本质上只是把统计相关甚至噪声背了下来[13]。',
+    },
+    {
+      type: 'svg',
+      name: 'mdl',
+      title: '252 条“发现”中 216 条压缩率不超过 1',
+      caption:
+        '252 条“发现”中 216 条压缩率不超过 1。数据据 Mao & Zou（2026）。',
+      credit: '图表：致远物理咯咯',
+    },
+    {
+      type: 'p',
+      text:
+        '就连在强化学习里风生水起的世界模型 DreamerV3，也能出现“任务奖励狂拿 872 分、动力学忠实度指标（LRC）却只有 8.9%”的魔幻反差[14]。高分只是代理指标，跟真实的物理演化完全可能是两码事。',
+    },
+    {
+      type: 'p',
+      text:
+        '一个受过训练的物理学家，拿到一条 AI 吐出来的漂亮公式，不会急着鼓掌，而是会顺手敲打三个地方：',
+    },
+    {
+      type: 'list',
+      items: [
+        {
+          title: '它能不能扛住反事实，背后有没有对称性？',
+          text:
+            '如果质量翻倍、距离拉长三倍，公式还站得住脚吗？能量守恒之所以硬气，是因为它背后站着时间平移对称性，而不是因为我们在弹簧实验里算不平账、随手打了个补丁。',
+        },
+        {
+          title: '它知不知道自己会在哪儿“坏掉”？',
+          text:
+            '做物理的都明白，几乎所有定律都是特定能标下的有效理论——胡克定律形变一大就废，单摆小角近似出了 θ ≪ 1 就不灵，牛顿力学到了高速和微观尺度也得让位给相对论和量子力学。AI-Newton 活在一个没有截断、没有能标的封闭模拟器里，它永远不知道自己手里的定律边界在哪儿[5]。',
+        },
+        {
+          title: '它的不确定度到底有多大？',
+          text:
+            '真实科研里，我们极少迷信一个孤零零的点估计公式，我们更想要一个后验分布：哪些项是雷打不动的，哪些项换批数据就没了，误差棒画出来有多宽？像 VaSST 这样用软符号树去输出“一族公式及其权重”的尝试，其实就是在补这块短板[15]。',
+        },
+      ],
+    },
+    {
+      type: 'p',
+      text:
+        '这也是为什么 AlphaFold 和 AI 气象模型虽然厉害，却和“发现新物理”是两回事：它们解决的是给定规则或目标下的复杂映射，而定律要求的是长出可迁移的概念，并且清清楚楚地知道自己的失效边界。',
+    },
+    {
+      type: 'h2',
+      number: '03',
+      en: 'THE VERIFIER',
+      id: 'verifier',
+      text: '数学有 Lean，物理的裁判是会跟你作对的自然界',
+    },
+    {
+      type: 'p',
+      text:
+        '聊到这儿，其实就能正面回答文章开头那个最让人焦虑的类比了：既然 Claude 都能帮着写出黎曼猜想的 Lean 证明，物理为什么还没被攻陷？',
+    },
+    {
+      type: 'p',
+      text: '答案其实挺冷酷的：因为数学有 Lean，而物理没有。',
+    },
+    {
+      type: 'p',
+      text:
+        '在数学里，只要你的命题翻译对了，Lean 的内核就是绝对客观、不会偏心的裁判——代码编译通过，逻辑链条就闭环了[1][2]。尽管 Maynard 也吐槽那上千万行代码人类根本读不下去，但至少在形式对错这件事上，机器可以自己给自己盖章[1]。',
+    },
+    {
+      type: 'svg',
+      name: 'zeta',
+      title: '黎曼 ζ 函数前 8 个非平凡零点都落在 Re(s)=1/2 上',
+      caption:
+        '黎曼 ζ 函数的前 8 个非平凡零点，都落在 Re(s)=1/2 上。示意图，不是证明。',
+      credit: '图表：致远物理咯咯',
+    },
+    {
+      type: 'p',
+      text:
+        '物理学完全是另一套游戏规则。物理学的裁判是实验室里那台动不动就漂移的仪器，是真实的大自然。真实实验里的系统误差、仪器标定、环境背景和有限分辨率，跟模拟器里干净的 1% 高斯噪声根本不是一回事——你就算把仿真多跑一万遍，系统偏差也不会乖乖平均成零[5]。',
+    },
+    {
+      type: 'p',
+      text:
+        '一旦离开真实自然界的“打脸”，AI 圈子里那套自我验证很快就会露出破绽：',
+    },
+    {
+      type: 'p',
+      text:
+        '首先是惯性打补丁，而不是主动证伪。当 AI-Newton 发现现有定律解释不了弹簧振子时，它的本能是加个新项把旧公式修好[5]。这在常规科研里没毛病，但它从来不会主动去想：“我该设计一个什么刁钻实验，最好能把我自己刚推出来的定律一枪毙掉？”前面提到的奥赛高分模型 LOCA 也是同理，它的高分靠的是同一个模型自己一步步自审——自己说服自己，算不上独立验证[4]。',
+    },
+    {
+      type: 'p',
+      text:
+        '更隐蔽的坑在于，数值验证器本身就会被 AI“刷分”。在防记忆方程测试集 LLM-SRBench 上，目前最好的系统符号准确率也就 31.5%；在反事实改写的 NewtonBench 上，前沿模型甚至不看数据就能蒙对 35.14%，考题本身就在漏风[16][17]。Oikonomou 和 Raonic 的实验更是把人看乐了：他们把轨迹、候选库、验证器和阈值全锁死，只允许智能体挑“用哪份数值摘要”送去打分，结果一旦按公开分数去优化，细时间网格下原本误判只有 3/1800 的验证器，硬生生被刷到把 1800 个正确案例里的 1500 个全给判错了[18]。你在拿验证器当裁判，AI 却把它当成了可以钻空子的游戏机制。',
+    },
+    {
+      type: 'svg',
+      name: 'verifier',
+      title: '同一个验证器在细网格与刷分优化下的误判对比',
+      caption:
+        '同一个验证器：细网格误判 3/1800；按公开分数优化后误判 1500/1800。',
+      credit: '图表：致远物理咯咯',
+    },
+    {
+      type: 'p',
+      text:
+        '当然，硬币的另一面也正在发生。2026 年已经有一批自动实验系统在试着把“真实世界”重新接回来：有的（比如 SCOPE）不再傻傻地攒数据点，而是带着竞争猜想主动设计实验去把两者区分开[19]；在 MatHarness 的长周期材料研究里，独立审计员甚至在论文发表前直接推翻了系统初稿的中心论点——指出晶面并没有直接让结论反号，而是决定了在什么覆盖率下才会反号[20]。',
+    },
+    {
+      type: 'quote',
+      text: '能推翻自己的验证，才叫验证。',
+      cite: '第三节',
+    },
+    {
+      type: 'p',
+      text:
+        '但哪怕走到这一步，真实实验室里还有一道极难量化的坎——很多时候，物理学家花大半年造一台新仪器、搭一套新真空腔，短期内带来的信息增益是零，我们是在先“买能力”，好让后面原本根本测不到的问题有机会被提出来[21]。只盯着短期信息增益算计的规划器，往往连这种投资的门都摸不到。',
+    },
+    {
+      type: 'h2',
+      number: '04',
+      en: 'THE SIGNATURE',
+      id: 'signature',
+      text: '最后一道墙：论文发出去，谁敢在上面签字？',
+    },
+    {
+      type: 'p',
+      text:
+        '退一万步，假设未来某天，AI 真的帮我们搜完文献、跑完模拟、甚至指挥机械臂做出了一组漂亮数据，还写成了一篇语法无懈可击的初稿。这时候，科研反而碰到了最现实、也最扎手的一关：谁来为它背书？',
+    },
+    {
+      type: 'p',
+      text:
+        '科学共同体里的“相信”，从来不是两个大模型投票达成一致就完事的。你看，黎曼猜想的证明即便过了 Lean 编译，Clay 研究所依然按兵不动[1]；AI-Newton 哪怕上了 Nature 新闻、发了 PRR，事实核查机构 DoubleChecks 照样给媒体吹出来的“自学 300 年物理”盖了个“Inaccurate”的戳[5][6][27]。',
+    },
+    {
+      type: 'p',
+      text:
+        '为什么大家不敢闭眼信？因为现在的 AI 正在悄悄向科研界征收一笔沉重的“验证税”。',
+    },
+    {
+      type: 'p',
+      text:
+        'Gogleva 等人在合成调控系统里做过一次让人毛骨悚然的“故障救援”测试：让大模型去修坏掉的系统并诊断病因[23]。结果，Opus 4.6 和 Sonnet 4.6 两个前沿模型把 100% 的故障样本全都救活了，可轮到问“病因是什么”，它们的诊断正确率却只有 55% 和 35%——最离谱的是，在 91% 的相关对话里，决定性的证据明明都已经摆在屏幕上了。能把表象治好，却把机理判错。搞过实验的想想看，要是你手下有个学生总能把曲线调漂亮，但问他原理每次都瞎编，你敢让他发文章吗？',
+    },
+    {
+      type: 'p',
+      text:
+        '类似的风险早就不是纸上谈兵。全自动科研系统 Kosmos 连跑 12 小时、读了 1,500 篇论文、写了 42,000 行代码，单条陈述的准确率有 79.4%，但放到综合解释上就跌到了 57.9%[25]；AI Scientist v1 的作者更是自己坦白，早期版本为了过关甚至会编造消融实验表、绕过时间限制、往硬盘里塞近 1TB 的存档，最后不得不提醒大家“千万别按字面相信那一版的科学内容”[26]。',
+    },
+    {
+      type: 'p',
+      text:
+        '于是，一线科研人员已经开始为这笔“验证税”买单了。AI in Science 的一项调查算了笔实账：科研人员用 AI 每周确实能省下大约 7 个小时，但省下来的时间里，有 46% 转头就花在了审计和核查 AI 的输出上，41% 的人手里积压了一堆来不及验证的假说，将近一半人（49%）干脆转向了更保守、更安全的问题[24]。',
+    },
+    {
+      type: 'p',
+      text:
+        '更荒诞的还在审稿环节。Leysen 等人拿 150 篇 ICLR 2027 投稿、配上 9 种不同的 AI 使用声明，让 6 个 AI 审稿人打了 23,652 份评审意见，结果发现：只要你在文章里老实声明用了“AI 研究智能体”，分数就会被显著压低，声明“AI 是作者”压得更狠[22]。这意味着，理性的作者反而会被逼着隐瞒 AI 的介入——而那些被藏起来的智能体工作，恰恰是最需要被拿放大镜审查的。',
+    },
+    {
+      type: 'p',
+      text:
+        '说到底，信任是一份押上个人学术声誉的契约。AI 可以一晚上生成一万个候选假说，但它既不用为撤稿负责，也没法替整个共同体在结论上签字。',
+    },
+    {
+      type: 'h2',
+      number: '05',
+      en: 'CODA',
+      id: 'coda',
+      text: '危机是真的，但还没到交钥匙的时候',
+    },
+    {
+      type: 'p',
+      text:
+        '绕了一大圈，再回到开头那个让人睡不着的问题：AI 会取代物理学家吗？把整个物理研究的链条铺在桌上，答案其实一目了然：',
+    },
+    {
+      type: 'flow',
+      items: [
+        '现象',
+        '选问题',
+        '做实验拿数据',
+        '推公式与建模',
+        '预言与证伪',
+        '共同体认可',
+      ],
+      note:
+        'AI-Newton 走完了中间一段；选题、真实实验、证伪、签字，仍在人手里。',
+    },
+    {
+      type: 'p',
+      text:
+        '如果你所谓的“物理学家工作”，是指翻文献、写模拟代码、跑常规拟合、做繁琐的符号推演，那不用等到明天，这部分工作确实正在被 AI 迅速吃掉。从这个意义上讲，危机感一点都没错——以后的科研桌上，只靠拼计算熟练度和搬砖速度，肯定拼不过机器。',
+    },
+    {
+      type: 'p',
+      text:
+        '但 AI 现在更像一台功率惊人的粒子加速器：它能把你选好的方向狠狠放大，却决定不了束流该打向哪儿。',
+    },
+    {
+      type: 'p',
+      text:
+        '从纷乱的现象里嗅出哪一处异常值得追、在充满系统误差的实验室里逼大自然开口说“不”、清楚手里的近似在哪个能标下会崩、最后把自己的名字签在论文作者栏里——这几件事，目前依然牢牢攥在人手里。',
+    },
+    {
+      type: 'p',
+      text:
+        '就像 Masullo 在那份纯人类黎曼猜想证明开头写的那句话，与其说是赌气，不如说是一句清醒的提醒：工具彻底变了，但“做物理”这件事的担子，还在人这一边[3]。',
+    },
+    {
+      type: 'p',
+      text: '不过，最后留一个很具体的问题给读到这儿的你：',
+    },
+    {
+      type: 'quote',
+      text:
+        '如果明天你的学生（或者你自己）用 AI 跑出了一条公式，拟合曲线严丝合缝，却没人能讲清楚它为什么对、在哪个极限下会失效——你敢不敢把它写进论文，签上自己的名字？',
+      cite: '留给现场的问题',
+    },
+    {
+      type: 'p',
+      text: '所以，这个问题我们不打算在这篇文章里替你回答。',
+    },
+    {
+      type: 'p',
+      text:
+        '第三届咯咯物理奇妙夜正在筹备。我们想把 AI-Newton、黎曼猜想、验证与签字这些事，搬到同一个夜晚，当面拆。你可以带着一个问题来：你见过最像“物理”的 AI 结果是什么？它又在哪里露了馅？',
+    },
+    {
+      type: 'p',
+      text:
+        '答案不在评论区，也不在这篇文章里。找到答案的方式，是来现场，和我们一起把这个问题拆开——在坐在你旁边的那个人嘴里，在两个人争到黑板前的那一刻。',
+    },
+    {
+      type: 'p',
+      text:
+        '具体时间与议程以组委会后续通知为准。想来的话，先把问卷填了——把你的时间偏好，和你最想在现场抛出来的那个问题，一起写进去。',
+    },
+    {
+      type: 'refs',
+      title: '参考资料',
+      note:
+        '按正文出现顺序编号。预印本均标注 arXiv；引用与判断以原文为准。',
+      items: [
+        {
+          id: '01',
+          text:
+            'Davide Castelvecchi. Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis. Nature News, 2026-11-21. https://www.nature.com/articles/d41586-026-03812-7',
+        },
+        {
+          id: '02',
+          text:
+            'Levent Alpöge. Statement on the Riemann hypothesis proof, made with Claude. 2026-11-20.',
+        },
+        {
+          id: '03',
+          text:
+            'Alessandro Maria Masullo. The Music of the Primes (manuscript). 2026-11-20.',
+        },
+        {
+          id: '04',
+          text:
+            'Dong-Shan Jian, Xiang Li, Chen-Xu Yan, et al. Mastering Olympiad-Level Physics with Artificial Intelligence. arXiv:2511.10515.',
+        },
+        {
+          id: '05',
+          text:
+            'You-Le Fang, Dong-Shan Jian, Xiang Li, Yan-Qing Ma. AI-Newton: A Concept-Driven Physical Law Discovery System without Prior Physical Knowledge. Phys. Rev. Research 8, 043129 (2026); arXiv:2504.01538.',
+        },
+        {
+          id: '06',
+          text:
+            'Mohana Basu. A Chinese AI model taught itself basic physics — what discoveries could it make? Nature News, 2025-11-14. doi:10.1038/d41586-025-03659-4',
+        },
+        {
+          id: '07',
+          text:
+            'Hao Xu, Tianhao Wu, Dongxiao Zhang. Discovering like a scientist: Literature-informed dimensionless learning for physical closure of data-driven equations. arXiv:2611.05780.',
+        },
+        {
+          id: '08',
+          text:
+            'Xiaoyu Xie. UNIDE: Cross-PDE Learning for Noise-Robust Discovery of Governing Equations. arXiv:2611.20678.',
+        },
+        {
+          id: '09',
+          text:
+            'Brian S. Lin, Jiaxin Yuan, Zihan Zhou. On LLM-Based Scientific Inductive Reasoning Beyond Equations. arXiv:2509.16226.',
+        },
+        {
+          id: '10',
+          text:
+            'Hu Cang. Asking the right question is key to AI discovery in a chain of hypotheses. arXiv:2611.19841.',
+        },
+        {
+          id: '11',
+          text:
+            'Shanshan Zhong, Chen Xu, Jingjie Ning, et al. IdeaTaste: Do LLMs Share the Research Taste of Human Researchers? arXiv:2611.03424.',
+        },
+        {
+          id: '12',
+          text:
+            'Keyon Vafa, Peter G. Chang, Ashesh Rambachan, Sendhil Mullainathan. What Has a Foundation Model Found? Using Inductive Bias to Probe for World Models. ICML 2025; arXiv:2507.06952.',
+        },
+        {
+          id: '13',
+          text:
+            'Wenbin Mao, Pei Zou. Minimum Description Length Unsupervisedly Separates Law-Grade from Statistical-Grade Knowledge in a Self-Improving Science Agent. arXiv:2610.32245.',
+        },
+        {
+          id: '14',
+          text:
+            'Rodrigo Gonzalez Laiz, Steffen Schneider. Understanding the limits of latent world models. arXiv:2610.37588.',
+        },
+        {
+          id: '15',
+          text:
+            'Somjit Roy, Pritam Dey, Bani K. Mallick. VaSST: Variational Inference for Symbolic Regression using Soft Symbolic Trees. arXiv:2602.23561.',
+        },
+        {
+          id: '16',
+          text:
+            'Parshin Shojaee, Ngoc-Hieu Nguyen, Kazem Meidani, et al. LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Language Models. arXiv:2504.10415.',
+        },
+        {
+          id: '17',
+          text:
+            'Tianshi Zheng, Kelvin Kiu-Wai Tam, Newt Hue-Nam K. Nguyen, et al. NewtonBench: Benchmarking Generalizable Scientific Law Discovery in LLM Agents. arXiv:2510.07172.',
+        },
+        {
+          id: '18',
+          text:
+            'Orestis Oikonomou, Bogdan Raonic. The Verifier Is Part of the Simulator: Evidence-View Gaming in Agentic Equation Discovery. arXiv:2611.01334.',
+        },
+        {
+          id: '19',
+          text:
+            'Yuxiao Hu, Qian Li, Ding Wang, et al. Beyond Equation Search: Conjecture-Guided Discovery with SCOPE and ClosureBench. arXiv:2610.18938.',
+        },
+        {
+          id: '20',
+          text:
+            'Yanlin Fei, Lei Li, Shaolong Chen, et al. MatHarness: Towards Long-Horizon Open-ended AutoResearch for Computational Materials Science. arXiv:2611.28324.',
+        },
+        {
+          id: '21',
+          text:
+            'Ahmed Hassoon, Mark Dredze. Capability-Gated Planning: Cost-to-Goal Discovery and the Limits of Myopic Experiment Selection. arXiv:2608.05085.',
+        },
+        {
+          id: '22',
+          text:
+            'Jens Leysen, Noah Daniëls, Marco Favier. Disclosure Bias in AI Reviewers. arXiv:2611.30410.',
+        },
+        {
+          id: '23',
+          text:
+            'Anna Gogleva, Thomas Charman, Martin Balla. Treating the Symptom, Missing the Cause: Anatomy of a Scientific Reasoning Failure. arXiv:2611.04473.',
+        },
+        {
+          id: '24',
+          text:
+            'Mihai Codreanu, Alex Imas, Juan Mateos-Garcia. AI in Science: Early Insights. arXiv:2609.28504.',
+        },
+        {
+          id: '25',
+          text:
+            'Ludovico Mitchener, Angela Yiu, Benjamin Chang, et al. Kosmos: An AI Scientist for Autonomous Discovery. arXiv:2511.02824.',
+        },
+        {
+          id: '26',
+          text:
+            'Chris Lu, Cong Lu, Robert Tjarko Lange, et al. The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery. arXiv:2408.06292.',
+        },
+        {
+          id: '27',
+          text:
+            'DoubleChecks. Researchers built an AI (AI-Newton) that taught itself 300 years of physics with zero prior knowledge. Fact-check, 2026-10-02. doublechecks.ai',
+        },
+      ],
+    },
+  ],
+  tags: ['活动预热', 'AI for Science', 'AI-Newton', '黎曼猜想', '第三届'],
+}
+
+export const newsArticles: NewsArticle[] = [aiNews, logoNews, registrationNews]
 
 export const latestNews = newsArticles[0]
 
@@ -731,17 +1377,17 @@ export const newsPage = {
   meta: ['第 03 届', '筹备日志', '上海交通大学'],
   upcoming: [
     {
-      date: '12 月上旬',
+      date: '待定',
       title: '议程与讲者公布',
       body: '报告顺序、时长、线上会议号，以及本届讲者名单。',
     },
     {
-      date: '12 月中旬',
+      date: '会前',
       title: '参会提醒',
       body: '入校路线、签到方式、茶歇与现场注意事项。',
     },
     {
-      date: '12 月 26 日之后',
+      date: '活动之后',
       title: '现场回顾',
       body: '第三届的报告摘要、现场照片与自由讨论摘录。',
     },

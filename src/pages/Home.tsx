@@ -439,22 +439,30 @@ function VenueSection() {
               </div>
 
               <div className="relative mt-8 border-t-2 border-line pt-4">
-                <p className="text-[13px] leading-relaxed text-mute">
-                  地图链接会打开真实地图，搜索“上海交通大学致远学院”。校园较大，建议预留步行时间。
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  {venue.mapLinks.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex h-10 items-center border-2 border-line px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-bone transition-colors hover:border-gold hover:text-gold"
-                    >
-                      {link.label} ↗
-                    </a>
-                  ))}
-                </div>
+                {venue.mapLinks.length > 0 ? (
+                  <>
+                    <p className="text-[13px] leading-relaxed text-mute">
+                      地图链接会打开真实地图，搜索“上海交通大学致远学院”。校园较大，建议预留步行时间。
+                    </p>
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {venue.mapLinks.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex h-10 items-center border-2 border-line px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-bone transition-colors hover:border-gold hover:text-gold"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-[13px] leading-relaxed text-mute">
+                    会场确定后，将在这里更新地图、入校路线与签到指引。
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -501,24 +509,32 @@ export function Home() {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: `${site.nameZh} 2027`,
-    startDate: site.dateISO,
-    endDate: new Date(
-      Date.parse(site.dateISO) + 4 * 60 * 60 * 1000,
-    ).toISOString(),
+    ...(site.dateISO
+      ? {
+          startDate: site.dateISO,
+          endDate: new Date(
+            Date.parse(site.dateISO) + 4 * 60 * 60 * 1000,
+          ).toISOString(),
+        }
+      : {}),
     eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     description:
-      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。',
-    location: {
-      '@type': 'Place',
-      name: site.venue,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '东川路 800 号',
-        addressLocality: '上海市闵行区',
-        addressCountry: 'CN',
-      },
-    },
+      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。具体时间与地点待定。',
+    ...(venue.tbd
+      ? {}
+      : {
+          location: {
+            '@type': 'Place',
+            name: site.venue,
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: '东川路 800 号',
+              addressLocality: '上海市闵行区',
+              addressCountry: 'CN',
+            },
+          },
+        }),
     organizer: {
       '@type': 'Organization',
       name: '致远物理咯咯',

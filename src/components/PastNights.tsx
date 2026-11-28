@@ -6,7 +6,7 @@ import { useReducedMotion } from '../lib/useReducedMotion'
 const milestones = [
   { date: '2024.12.07', label: '第一届', note: '第一次点亮' },
   { date: '2025.12.06', label: '第二届', note: '第二次共振' },
-  { date: '2026.12.26', label: '第三届', note: '第三次相聚', current: true },
+  { date: '待定', label: '第三届', note: '第三次相聚', current: true },
 ]
 
 function TopicBars({ edition }: { edition: Edition }) {
