@@ -1575,7 +1575,128 @@ export const lastCallNews: NewsArticle = {
   tags: ['公告', '最后召集', '报名', '第三届'],
 }
 
+export const lastDayNews: NewsArticle = {
+  slug: '2026-12-04-last-day',
+  href: './news-2026-12-04.html',
+  kind: 'announcement',
+  dateISO: '2026-12-04T09:00:00+08:00',
+  dateLabel: '2026.12.04',
+  dateDisplay: '2026 年 12 月 4 日',
+  category: '公告',
+  kicker: 'THIRD EDITION · 最后一天',
+  title: '最后一天：今晚 20:00，奇妙夜报名问卷关闭',
+  titleLines: ['最后一天', '今晚 20:00，奇妙夜报名问卷关闭'],
+  deck:
+    '今天 20:00 截止。第三届咯咯物理奇妙夜 2026 年 12 月见，只差你的名字，2 分钟填完。',
+  byline: '致远物理咯咯 编辑部',
+  readTime: '约 3 分钟',
+  hero: {
+    src: './images/news/lastday-hero.jpg',
+    avifSrcSet: '',
+    webpSrcSet: '',
+    sizes: '(max-width: 640px) 100vw, (max-width: 1200px) 92vw, 1360px',
+    width: 1024,
+    height: 1024,
+    alt: '小鸡提着金色提灯站在天文台灯塔上，身旁是快漏完的黄铜沙漏',
+    caption: '今晚八点，星门准时合上。报名问卷开放至 12 月 4 日（今天）20:00。',
+    credit: '插画：致远物理咯咯设计组',
+  },
+  lead: [
+    '12 月 4 日（今天）20:00，第三届咯咯物理奇妙夜的报名问卷准时关闭。',
+    '活动时间与地点仍在最后确认，确定后会第一时间在官网和公众号“致远物理咯咯”公布。但今晚收齐的人数，将直接决定场地大小与当晚的报告安排。',
+    '参会与报告申报使用同一份问卷，免费，填写大约需要 2 分钟。只来听一晚，欢迎；想带着问题或半成品想法来聊，也欢迎。',
+  ],
+  keyFacts: [
+    { label: '报名截止', value: '2026.12.04 今天 20:00' },
+    { label: '剩余时间', value: '最后一天' },
+    { label: '活动时间', value: '2026 年 12 月 · 待定' },
+    { label: '报名费用', value: '免费 · 需提前登记' },
+  ],
+  blocks: [
+    {
+      type: 'h2',
+      number: '01',
+      id: 'why-today',
+      text: '为什么今天一定要填',
+    },
+    {
+      type: 'p',
+      text: '截止后，我们就要开始排日程了。三件很实际的事：',
+    },
+    {
+      type: 'list',
+      items: [
+        {
+          title: '按人数定场地与安排。',
+          text: '时间、地点和当晚流程，都要根据今晚收齐的人数来敲定。',
+        },
+        {
+          title: '报告席位同步收口。',
+          text: '10 到 30 分钟的正式报告，或者简短的想法分享，都在同一张表里登记。',
+        },
+        {
+          title: '免费，但凭登记入场。',
+          text: '不收费，但需要提前登记，方便我们把席位和物料留好。',
+        },
+      ],
+    },
+    {
+      type: 'figure',
+      wide: true,
+      image: {
+        src: './images/news/lastday-door.jpg',
+        avifSrcSet: '',
+        webpSrcSet: '',
+        sizes: '(max-width: 640px) 100vw, (max-width: 1200px) 92vw, 900px',
+        width: 1280,
+        height: 853,
+        alt: '小鸡站在即将合上的金色星光大门前，挥手招呼大家进门',
+        caption: '今晚 20:00 之后，报名问卷将正式关闭。',
+        credit: '插画：致远物理咯咯设计组',
+      },
+    },
+    {
+      type: 'h2',
+      number: '02',
+      id: 'your-seat',
+      text: '两分钟，留住你的席位',
+    },
+    {
+      type: 'p',
+      text: '过去两届，我们在冬天聊过量子计算、射电星系、集成光子、强关联模型，也聊过 AI 与物理的交叉。今年是第三个夜晚，议程还在等你的那一票。',
+    },
+    {
+      type: 'figure',
+      wide: true,
+      image: {
+        src: './images/news/lastday-table.jpg',
+        avifSrcSet: '',
+        webpSrcSet: '',
+        sizes: '(max-width: 640px) 100vw, (max-width: 1200px) 92vw, 900px',
+        width: 1280,
+        height: 853,
+        alt: '小鸡坐在夜空长桌旁，在名单卷轴上做记号，旁边留着一个空位',
+        caption: '长桌上的空位，只差你的名字。',
+        credit: '插画：致远物理咯咯设计组',
+      },
+    },
+    {
+      type: 'h2',
+      number: '03',
+      id: 'how-to-join',
+      text: '怎么填，三步',
+    },
+    {
+      type: 'flow',
+      items: ['打开报名问卷', '勾选参会或报告意向', '约 2 分钟提交'],
+      note: '问卷链接：https://v.wjx.cn/vm/Y0QyiiI.aspx',
+    },
+  ],
+  tags: ['公告', '最后一天', '报名', '第三届'],
+}
+
 export const newsArticles: NewsArticle[] = [
+  lastDayNews,
   lastCallNews,
   aiNews,
   logoNews,
