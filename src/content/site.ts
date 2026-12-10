@@ -281,7 +281,7 @@ export const speakers: Speaker[] = [
     name: '刘子丰',
     pinyin: 'Zifeng Liu',
     edition: '2027',
-    topic: 'photonics',
+    topic: 'condensed',
     visual: 'nested-die',
     affiliation: '香港大学电子工程系 · 博士生',
     background: '汪涵课题组，二维半导体器件（MoS₂ / CIPS）与微纳加工。',
