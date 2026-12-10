@@ -321,14 +321,14 @@ function SpeakersSection() {
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-2xl text-[15px] leading-relaxed text-mute">
-            第三届的八位讲者，八个方向：自主实验室、机器学习与重整化、手搓芯片、
-            低温探针、逆向设计与非平衡统计。题目暂定，内容仍在打磨——以现场为准。
+            第三届的八位讲者，来自凝聚态、量子、光子与天体等方向。
+            汇报题目尚未确定，确定后会在网站与公众号公布。
           </p>
           <a
             href={mailto('报告申报 - 姓名')}
             className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold underline underline-offset-4"
           >
-            还想讲 10 分钟？邮件申报 →
+            报告申报 →
           </a>
         </div>
 

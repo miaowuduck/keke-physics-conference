@@ -644,45 +644,14 @@
   }
 }
 
-/* ---------- speaker glyphs ---------- */
+/* ---------- speaker portraits ---------- */
 
-.glyph-fade {
-  animation: glyph-fade 420ms ease-out both;
-}
-
-@keyframes glyph-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.glyph-flash {
-  animation: glyph-flash 520ms ease-out both;
-}
-
-@keyframes glyph-flash {
-  0% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.speaker-card svg {
-  cursor: pointer;
+.speaker-card svg > g {
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glyph-fade,
-  .glyph-flash {
-    animation: none;
-  }
-
-  .speaker-card svg * {
+  .speaker-card svg > g {
     transition-duration: 0.01ms !important;
   }
 }

@@ -1,6 +1,6 @@
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import { topics, type Speaker } from '../content/site'
-import { SpeakerGlyph } from './SpeakerGlyph'
+import { Portrait } from './Portrait'
 import { TopicMark } from './TopicMark'
 
 export function SpeakerCard({ speaker }: { speaker: Speaker }) {
@@ -9,7 +9,7 @@ export function SpeakerCard({ speaker }: { speaker: Speaker }) {
   return (
     <article className="speaker-card group relative flex flex-col border-b-2 border-r-2 border-line bg-night transition-colors hover:bg-deep/40">
       <div className="relative aspect-[4/5] overflow-hidden border-b-2 border-line">
-        <SpeakerGlyph glyph={speaker.glyph} />
+        <Portrait name={speaker.name} topic={speaker.topic} />
         <span
           className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 bg-night/85 px-1.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.12em] backdrop-blur-sm"
           style={{ color: topic.color }}
@@ -36,19 +36,9 @@ export function SpeakerCard({ speaker }: { speaker: Speaker }) {
           <MapPin size={11} strokeWidth={1.9} className="mt-[3px] shrink-0 text-gold" />
           {speaker.affiliation}
         </p>
-        <p className="mt-1.5 pl-[18px] text-[11px] leading-relaxed text-mute line-clamp-3">
+        <p className="mt-1.5 pl-[18px] text-[11px] leading-relaxed text-mute">
           {speaker.background}
         </p>
-
-        <div className="mt-4 border-t-2 border-line pt-3">
-          <p className="flex items-start gap-2 text-[12.5px] font-medium leading-snug text-bone">
-            <span className="mt-[6px] inline-block h-1.5 w-1.5 shrink-0 bg-gold" />
-            <span>{speaker.talkZh}</span>
-          </p>
-          <p className="mt-1.5 pl-3.5 text-[10px] leading-snug text-mute/75">
-            {speaker.talkEn}
-          </p>
-        </div>
 
         <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
           {speaker.links.length > 0 ? (
