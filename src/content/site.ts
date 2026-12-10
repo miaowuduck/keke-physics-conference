@@ -287,9 +287,15 @@ export const speakers: Speaker[] = [
     edition: '2027',
     topic: 'condensed',
     visual: 'nested-die',
+    homepage: 'https://www.researchgate.net/profile/Liu-Zifeng-2',
     affiliation: '香港大学电子工程系 · 博士生',
     background: '汪涵课题组，二维半导体器件（MoS₂ / CIPS）与微纳加工。',
-    links: [],
+    links: [
+      {
+        label: 'ResearchGate',
+        href: 'https://www.researchgate.net/profile/Liu-Zifeng-2',
+      },
+    ],
   },
   {
     name: '缪婷文',
