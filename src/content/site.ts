@@ -124,9 +124,9 @@ export const site = {
   year: 2027,
   editionNo: '03',
   editionZh: '第三届',
-  dateISO: '',
+  dateISO: '2026-12-19T19:00:00+08:00',
   dateLabel: '2026.12.19',
-  dateLong: '2026 年 12 月 19 日（周六）',
+  dateLong: '2026 年 12 月 19 日（周六）19:00（暂定）',
   venue: '地点待定',
   address: '具体地点待定',
   online: '线上参会方式待定',
@@ -153,7 +153,7 @@ export const nav = [
 ]
 
 export const hero = {
-  meta: ['N°03 — 第三届 · 物理 · 夜谈', '2026.12.19 周六', '地点待定'],
+  meta: ['N°03 — 第三届 · 物理 · 夜谈', '2026.12.19 19:00', '地点待定'],
   kicker: 'THIRD EDITION · 2027',
   word: 'KEKE PHYSICS',
   titleZh: '咯咯物理奇妙夜',
@@ -171,7 +171,7 @@ export const hero = {
 }
 
 export const marquee = [
-  '2026.12.19 周六',
+  '2026.12.19 19:00',
   '地点待定',
   '第三届',
   '量子计算',
@@ -210,9 +210,9 @@ export const thisYear = {
   eyebrow: 'THE 2027 NIGHT',
   title: '第三届，第三次共振。',
   intro:
-    '活动已定档 12 月 19 日（周六）；具体时段、地点与线上参会方式待定，确定后会在网站和公众号公布。活动免费，需提前报名。',
+    '活动已定档 12 月 19 日（周六）19:00（暂定）；具体地点与线上参会方式待定，确定后会在网站和公众号公布。活动免费，需提前报名。',
   facts: [
-    { icon: 'calendar', label: '时间', value: '2026.12.19 周六' },
+    { icon: 'calendar', label: '时间', value: '2026.12.19 19:00（暂定）' },
     { icon: 'map', label: '线下', value: '地点待定' },
     { icon: 'online', label: '线上', value: '待定（会前公布）' },
     { icon: 'ticket', label: '参会', value: '免费 · 需提前报名' },
@@ -231,7 +231,7 @@ export const thisYear = {
     {
       date: '12.19',
       title: '第三届奇妙夜',
-      body: '具体时段与开场安排以组委会后续通知为准。',
+      body: '19:00 开场（暂定），具体安排以组委会后续通知为准。',
     },
   ],
   cta: { label: '报名参会', href: site.registrationUrl },
@@ -620,9 +620,9 @@ export const editions: Edition[] = [
     label: '第三届 · 2027',
     short: '第三届',
     status: 'upcoming',
-    dateISO: '',
+    dateISO: '2026-12-19T19:00:00+08:00',
     dateLabel: '2026.12.19',
-    dateLong: '2026 年 12 月 19 日（周六）',
+    dateLong: '2026 年 12 月 19 日（周六）19:00（暂定）',
     venue: '地点待定',
     online: '线上方式待定',
     intro:
@@ -680,7 +680,7 @@ export const editions: Edition[] = [
 ]
 
 export const schedulePage = {
-  meta: ['咯咯物理奇妙夜', '2026.12.19 周六', '往届时间为北京时间'],
+  meta: ['咯咯物理奇妙夜', '2026.12.19 19:00', '往届时间为北京时间'],
   kicker: 'THREE YEARS',
   word: 'AGENDA',
   titleZh: '议程',
@@ -913,7 +913,7 @@ export const cta = {
 }
 
 export const footer = {
-  tagline: '2026.12.19 周六 · 地点待定 · 免费参会',
+  tagline: '2026.12.19 19:00 · 地点待定 · 免费参会',
   organizer: '主办：上海交通大学物理学院 / 致远学院 · 致远物理咯咯',
   columns: [
     {

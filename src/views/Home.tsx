@@ -521,7 +521,7 @@ export function Home() {
     eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     description:
-      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。2026 年 12 月 19 日（周六）举行，具体时段与地点待定。',
+      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。2026 年 12 月 19 日（周六）19:00（暂定）举行，具体地点待定。',
     ...(venue.tbd
       ? {}
       : {
