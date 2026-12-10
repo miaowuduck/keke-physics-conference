@@ -306,7 +306,7 @@ export const speakers: Speaker[] = [
     affiliation: '上海交大李政道研究所 / 物理与天文学院 · 2023 级本科直博生',
     background:
       '郑浩课题组，凝聚态物理。十八个月从零搭建极低温强磁场 AFM/STM 联用系统，主导国产首台套落地，专利在审。',
-    links: [{ label: '论文 arXiv:2509.03322', href: 'https://arxiv.org/abs/2509.03322' }],
+    links: [],
   },
   {
     name: '李昕易',
