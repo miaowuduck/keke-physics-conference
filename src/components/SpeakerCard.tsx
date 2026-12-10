@@ -26,7 +26,20 @@ export function SpeakerCard({ speaker }: { speaker: Speaker }) {
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="display text-[22px] font-extrabold leading-none">
-            {speaker.name}
+            {speaker.homepage ? (
+              <a
+                href={speaker.homepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${speaker.name}的学术主页（新窗口打开）`}
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-gold"
+              >
+                {speaker.name}
+                <ArrowUpRight size={14} strokeWidth={2} className="text-gold/70" />
+              </a>
+            ) : (
+              speaker.name
+            )}
           </h3>
           <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-mute/70">
             第三届

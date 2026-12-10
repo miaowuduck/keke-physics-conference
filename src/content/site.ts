@@ -58,6 +58,7 @@ export type Speaker = {
   edition: EditionId
   topic: TopicKey
   visual: SpeakerVisualKey
+  homepage?: string
   affiliation: string
   background: string
   links: SpeakerLink[]
@@ -244,6 +245,7 @@ export const speakers: Speaker[] = [
     edition: '2027',
     topic: 'condensed',
     visual: 'layered-stack',
+    homepage: 'https://www.weizmann.ac.il/physics/yaozhang-zhou',
     affiliation: '魏茨曼科学研究所 · 物理系博士生',
     background: 'Eli Zeldov 课题组，凝聚态物理。',
     links: [
@@ -257,6 +259,7 @@ export const speakers: Speaker[] = [
     edition: '2027',
     topic: 'quantum',
     visual: 'quantum-mesh',
+    homepage: 'https://wang-ruocheng.github.io/',
     affiliation: '上海交大人工智能学院 / 上海创智学院 · 博士生',
     background: '严骏驰课题组，量子算法与机器学习。',
     links: [
@@ -270,6 +273,7 @@ export const speakers: Speaker[] = [
     edition: '2027',
     topic: 'quantum',
     visual: 'trapped-ion',
+    homepage: 'https://www.umass.edu/physics/about/directory/zhenyu-wei',
     affiliation: 'UMass Amherst 物理系 · 博士生',
     background: 'Robert Niffenegger 课题组，离子阱与集成光子量子计算。',
     links: [
@@ -303,6 +307,7 @@ export const speakers: Speaker[] = [
     edition: '2027',
     topic: 'astro',
     visual: 'spiral-galaxy',
+    homepage: 'https://physics.ucdavis.edu/people/graduate-students',
     affiliation: '加州大学戴维斯分校 · 物理与天文学系博士生',
     background:
       'Andrew Wetzel 课题组，天体物理理论（宇宙学模拟）；本科在顾威组研究非常规超导与多体局化。',
@@ -317,6 +322,7 @@ export const speakers: Speaker[] = [
     edition: '2027',
     topic: 'photonics',
     visual: 'prism-split',
+    homepage: 'https://mcmahon.aep.cornell.edu/people.html',
     affiliation: '康奈尔大学应用与工程物理系 · 博士生',
     background: 'Peter L. McMahon 课题组，可编程光子芯片与原位光子逆向设计。',
     links: [
@@ -330,6 +336,7 @@ export const speakers: Speaker[] = [
     edition: '2027',
     topic: 'condensed',
     visual: 'vortex-flow',
+    homepage: 'https://orcid.org/0009-0001-9084-6346',
     affiliation: '上海交大李政道研究所 · 物理与天文学院博士生',
     background: '蔡子课题组，非平衡态统计物理与周期驱动多体系统。',
     links: [
