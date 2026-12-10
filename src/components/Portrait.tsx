@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react'
-import { topics, type TopicKey } from '../content'
+import { topics, type TopicKey } from '../content/site'
 
 const BONE = '#E7E4D2'
 const GOLD = '#F0CE7B'

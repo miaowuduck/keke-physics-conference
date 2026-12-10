@@ -1,13 +1,7 @@
 import type { Config } from 'tailwindcss'
 
 export default {
-  content: [
-    './index.html',
-    './schedule.html',
-    './news.html',
-    './news-2026-11-25.html',
-    './src/**/*.{ts,tsx}',
-  ],
+  content: ['./index.html', './pages/**/*.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {

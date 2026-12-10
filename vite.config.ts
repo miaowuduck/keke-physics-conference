@@ -2,20 +2,21 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: './',
+  base: '/keke-physics-conference/',
   plugins: [react()],
   build: {
     sourcemap: false,
     rollupOptions: {
       input: {
         main: 'index.html',
-        schedule: 'schedule.html',
-        news: 'news.html',
-        newsArticle: 'news-2026-11-25.html',
-        newsLogo: 'news-2026-11-26.html',
-        newsAI: 'news-2026-11-28.html',
-        newsLastCall: 'news-2026-12-01.html',
-        newsLastDay: 'news-2026-12-04.html',
+        schedule: 'pages/schedule.html',
+        news: 'pages/news.html',
+        newsArticle: 'pages/news-2026-11-25.html',
+        newsLogo: 'pages/news-2026-11-26.html',
+        newsAI: 'pages/news-2026-11-28.html',
+        newsLastCall: 'pages/news-2026-12-01.html',
+        newsLastDay: 'pages/news-2026-12-04.html',
+        newsRg: 'pages/news-2026-12-10.html',
       },
     },
   },

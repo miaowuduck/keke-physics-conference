@@ -2,43 +2,55 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://miaowuduck.github.io/keke-physics-conference/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://miaowuduck.github.io/keke-physics-conference/schedule.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/schedule.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://miaowuduck.github.io/keke-physics-conference/news.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/news.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://miaowuduck.github.io/keke-physics-conference/news-2026-11-25.html</loc>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/news-2026-11-25.html</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miaowuduck.github.io/keke-physics-conference/news-2026-11-26.html</loc>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/news-2026-11-26.html</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miaowuduck.github.io/keke-physics-conference/news-2026-11-28.html</loc>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/news-2026-11-28.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miaowuduck.github.io/keke-physics-conference/news-2026-12-01.html</loc>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/news-2026-12-01.html</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/news-2026-12-04.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://miaowuduck.github.io/keke-physics-conference/pages/news-2026-12-10.html</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

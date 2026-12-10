@@ -1,4 +1,4 @@
-import { marquee } from '../content'
+import { marquee } from '../content/site'
 import { LogoStar } from './LogoMark'
 
 export function Marquee() {

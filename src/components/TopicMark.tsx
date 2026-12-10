@@ -1,4 +1,4 @@
-import { topics, type TopicKey } from '../content'
+import { topics, type TopicKey } from '../content/site'
 
 type Props = {
   topic: TopicKey

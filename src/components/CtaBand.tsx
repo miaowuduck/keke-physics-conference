@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
-import { cta } from '../content'
+import { cta } from '../content/site'
 import { externalLink } from '../lib/format'
 import { useReducedMotion } from '../lib/useReducedMotion'
 import { LogoMark } from './LogoMark'

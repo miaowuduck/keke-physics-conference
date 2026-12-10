@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
-import { faq, mailto } from '../content'
+import { faq, mailto } from '../content/site'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
 export function FAQ() {

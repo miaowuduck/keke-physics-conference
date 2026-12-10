@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
-import { nav, site } from '../content'
+import { nav, site } from '../content/site'
 import { cn, externalLink } from '../lib/format'
+import { link } from '../lib/paths'
 import { useReducedMotion } from '../lib/useReducedMotion'
 import { LogoMark } from './LogoMark'
 
@@ -60,7 +61,7 @@ export function Header({ active = 'home' }: Props) {
       <header className="sticky top-0 z-50 h-16 border-b-2 border-line bg-night/90 backdrop-blur-md">
         <div className="poster-wrap flex h-full items-center justify-between gap-6">
           <a
-            href="./index.html"
+            href={link('')}
             className="flex items-center gap-2.5"
             aria-label={`${site.nameZh} 首页`}
           >

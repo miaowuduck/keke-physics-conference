@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CalendarPlus } from 'lucide-react'
-import { site } from '../content'
+import { site } from '../content/site'
 import { pad2 } from '../lib/format'
 import { downloadIcs } from '../lib/ics'
 import { LogoOrbits, LogoStar } from './LogoMark'
@@ -48,7 +48,7 @@ export function Countdown() {
   }
 
   const statusLabel = !hasDate
-    ? '活动时间待定'
+    ? '第三届奇妙夜 · 12 月 19 日'
     : live
       ? '第三届奇妙夜，正在进行'
       : ended
@@ -76,7 +76,7 @@ export function Countdown() {
           <p className="mt-2 font-mono text-[12px] tracking-[0.08em] text-mute">
             {hasDate
               ? `${site.dateLong} · ${site.venue}`
-              : '具体时间与地点以组委会后续通知为准'}
+              : '具体时段与地点以组委会后续通知为准'}
           </p>
         </div>
 
@@ -105,10 +105,10 @@ export function Countdown() {
         {!hasDate && (
           <div className="shrink-0 border-2 border-line px-5 py-4 lg:max-w-[320px]">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
-              TIME TBA
+              DATE SET · TIME TBA
             </p>
             <p className="mt-2 text-[13px] leading-relaxed text-mute">
-              时间确定后，这里会更新倒计时。报名仍在进行，截止 12 月 4 日 20:00。
+              日期已定：12 月 19 日（周六）。具体时段与地点确定后，这里会更新倒计时。报名请发送邮件至 phyconf@163.com。
             </p>
           </div>
         )}

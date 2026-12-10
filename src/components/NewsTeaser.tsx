@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react'
 import { SectionHead } from './SectionHead'
 import { NewsPicture } from './NewsPicture'
-import { latestNews } from '../news'
+import { latestNews } from '../content/news'
+import { link } from '../lib/paths'
 
 export function NewsTeaser() {
   return (
@@ -58,7 +59,7 @@ export function NewsTeaser() {
             第 03 届 · 筹备日志持续更新
           </p>
           <a
-            href="./news.html"
+            href={link('pages/news.html')}
             className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-gold underline underline-offset-4 hover:text-bone"
           >
             全部新闻

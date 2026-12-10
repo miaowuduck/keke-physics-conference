@@ -1,4 +1,4 @@
-import { footer, site } from '../content'
+import { footer, site } from '../content/site'
 import { LogoMark, LogoStar } from './LogoMark'
 
 export function Footer() {

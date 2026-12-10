@@ -1,4 +1,4 @@
-import type { NewsImage } from '../news'
+import type { NewsImage } from '../content/news'
 
 type Props = {
   image: NewsImage

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { topics, type Speaker } from '../content'
+import { topics, type Speaker } from '../content/site'
 import { Portrait } from './Portrait'
 import { TopicMark } from './TopicMark'
 

@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
-import { editions, topicOrder, topics, type Edition } from '../content'
+import { editions, topicOrder, topics, type Edition } from '../content/site'
+import { link } from '../lib/paths'
 import { useReducedMotion } from '../lib/useReducedMotion'
 
 const milestones = [
@@ -95,7 +96,7 @@ export function PastNights() {
         {past.map((edition, index) => (
           <motion.a
             key={edition.id}
-            href={`./schedule.html#year-${edition.id}`}
+            href={link(`pages/schedule.html#year-${edition.id}`)}
             initial={reduced ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -114,16 +115,16 @@ export function PastNights() {
                   <picture>
                     <source
                       type="image/avif"
-                      srcSet="./images/logo_2026-128.avif 128w, ./images/logo_2026-192.avif 192w"
+                      srcSet={`${link('images/logo_2026-128.avif')} 128w, ${link('images/logo_2026-192.avif')} 192w`}
                       sizes="64px"
                     />
                     <source
                       type="image/webp"
-                      srcSet="./images/logo_2026-128.webp 128w, ./images/logo_2026-192.webp 192w"
+                      srcSet={`${link('images/logo_2026-128.webp')} 128w, ${link('images/logo_2026-192.webp')} 192w`}
                       sizes="64px"
                     />
                     <img
-                      src="./images/logo_2026-128.png"
+                      src={link('images/logo_2026-128.png')}
                       alt="第二届咯咯物理奇妙夜徽记"
                       width={128}
                       height={128}

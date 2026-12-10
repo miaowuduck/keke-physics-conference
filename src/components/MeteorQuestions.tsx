@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { questions } from '../content'
+import { questions } from '../content/site'
 import { useReducedMotion } from '../lib/useReducedMotion'
 import { LogoStar } from './LogoMark'
 
