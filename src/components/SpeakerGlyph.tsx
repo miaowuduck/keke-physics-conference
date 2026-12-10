@@ -597,66 +597,138 @@ function ScanningProbe() {
   )
 }
 
-/* 6 · 李昕易 — 理论物理前沿：给费曼图加圈 ---------------------------- */
+/* 6 · 李昕易 — 天体物理理论：宇宙学模拟里的结构成团 ------------------ */
 
-function Feynman() {
-  const [loops, setLoops] = useState(0)
-  const click = () => setLoops((value) => (value + 1) % 3)
+const COSMIC_NODES = [
+  { x: 112, y: 142 },
+  { x: 56, y: 96 },
+  { x: 178, y: 104 },
+  { x: 74, y: 204 },
+  { x: 180, y: 198 },
+]
+
+const COSMIC_WIRES = [
+  [0, 1],
+  [0, 2],
+  [0, 3],
+  [0, 4],
+  [1, 3],
+  [2, 4],
+  [1, 2],
+]
+
+const COSMIC_PARTICLES = (() => {
+  let seed = 21
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0
+    return seed / 4294967296
+  }
+  return Array.from({ length: 64 }, (_, index) => {
+    const node = COSMIC_NODES[index % COSMIC_NODES.length]
+    const angle = random() * Math.PI * 2
+    const radius = 4 + random() * 26
+    return {
+      x0: 26 + random() * 188,
+      y0: 58 + random() * 178,
+      x1: node.x + Math.cos(angle) * radius,
+      y1: node.y + Math.sin(angle) * radius * 0.82,
+      r: 1.1 + random() * 1.3,
+      gold: random() > 0.62,
+    }
+  })
+})()
+
+const COSMIC_EPOCHS = ['均匀早期宇宙', '纤维初现', '节点开始成团', '星系就位']
+const COSMIC_Z = [9, 4, 1.5, 0]
+
+function CosmicWeb() {
+  const [epoch, setEpoch] = useState(0)
+  const t = epoch / 3
+  const advance = () => setEpoch((value) => (value + 1) % 4)
 
   return (
     <Shell
-      label="费曼图示意图，点击增加圈图阶数"
-      caption={`${['树图', '单圈', '双圈'][loops]} · ${['g²', 'g⁴', 'g⁶'][loops]}`}
-      onClick={click}
-      onKeyDown={press(click)}
+      label="宇宙学模拟示意图，点击推进宇宙时间，看结构成团"
+      caption={`宇宙时间 ${epoch}/3 · z ≈ ${COSMIC_Z[epoch]} · ${COSMIC_EPOCHS[epoch]}`}
+      onClick={advance}
+      onKeyDown={press(advance)}
     >
-      <text x="120" y="40" textAnchor="middle" fontSize="8" letterSpacing="1.5" fill={C.mute} fontFamily={font}>
-        PERTURBATIVE EXPANSION
+      <text x="120" y="40" textAnchor="middle" fontSize="8" letterSpacing="1.4" fill={C.mute} fontFamily={font}>
+        COSMOLOGICAL SIMULATION
       </text>
 
-      <g fill="none" stroke={C.bone} strokeWidth="1.8" strokeLinecap="round">
-        <path d="M24 96 L84 140" />
-        <path d="M24 184 L84 140" />
-        <path d="M156 140 L216 96" />
-        <path d="M156 140 L216 184" />
-        {loops === 0 && <path d="M84 140 L156 140" stroke={C.gold} strokeWidth="2.4" />}
+      <g
+        stroke={C.blue}
+        strokeWidth="1.2"
+        style={{ opacity: 0.14 + t * 0.44, transition: 'opacity 600ms ease' }}
+      >
+        {COSMIC_WIRES.map(([from, to], index) => {
+          const a = COSMIC_NODES[from]
+          const b = COSMIC_NODES[to]
+          const mx = (a.x + b.x) / 2 + (index % 2 === 0 ? 12 : -12)
+          const my = (a.y + b.y) / 2 + (index % 3 === 0 ? -14 : 10)
+          return (
+            <path
+              key={index}
+              d={`M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`}
+              fill="none"
+            />
+          )
+        })}
       </g>
 
-      {loops >= 1 && (
-        <path
-          className="glyph-fade"
-          d="M84 140 C96 84, 144 84, 156 140"
-          fill="none"
-          stroke={C.gold}
-          strokeWidth="2.2"
-        />
-      )}
-      {loops >= 2 && (
-        <path
-          className="glyph-fade"
-          d="M84 140 C96 196, 144 196, 156 140"
-          fill="none"
-          stroke={C.blue}
-          strokeWidth="2.2"
-        />
-      )}
+      {COSMIC_PARTICLES.map((particle, index) => {
+        const x = particle.x0 + (particle.x1 - particle.x0) * t
+        const y = particle.y0 + (particle.y1 - particle.y0) * t
+        return (
+          <g
+            key={index}
+            style={{
+              transform: `translate(${x}px, ${y}px)`,
+              transition: 'transform 700ms cubic-bezier(.2,.8,.2,1)',
+            }}
+          >
+            <circle
+              r={particle.r}
+              fill={particle.gold ? C.gold : C.bone}
+              opacity={0.35 + t * 0.5}
+            />
+          </g>
+        )
+      })}
 
-      {[84, 156].map((cx) => (
-        <circle key={cx} cx={cx} cy="140" r="4.5" fill={C.gold} />
+      {COSMIC_NODES.map((node, index) => (
+        <g key={index}>
+          <circle cx={node.x} cy={node.y} r={3 + t * 3} fill={C.gold} opacity={0.35 + t * 0.6} />
+          <circle
+            cx={node.x}
+            cy={node.y}
+            r={9 + t * 6}
+            fill="none"
+            stroke={C.gold}
+            strokeOpacity={0.1 + t * 0.25}
+          />
+        </g>
       ))}
 
-      <g fill={C.mute} fontFamily={font} fontSize="8">
-        <text x="34" y="90">φ</text>
-        <text x="34" y="198">φ</text>
-        <text x="198" y="90">φ</text>
-        <text x="198" y="198">φ</text>
+      <g
+        style={{ opacity: Math.max(0, (epoch - 1) / 2), transition: 'opacity 600ms ease' }}
+      >
+        <ellipse cx="112" cy="142" rx="26" ry="9" fill={C.gold} opacity="0.18" transform="rotate(-24 112 142)" />
+        <ellipse cx="112" cy="142" rx="13" ry="13" fill={C.gold} opacity="0.22" />
+        <path
+          d="M112 142 C104 134, 118 128, 126 136 C134 144, 120 152, 112 142 Z"
+          fill={C.bone}
+          opacity="0.85"
+        />
+        <circle cx="112" cy="142" r="2.4" fill={C.bone} />
       </g>
 
-      <text x="120" y="236" textAnchor="middle" fontSize="11" fill={C.bone} fontFamily={font}>
-        ∑ gⁿ · （圈图）
+      <text x="120" y="242" textAnchor="middle" fontSize="9" fill={C.bone} fontFamily={font}>
+        {epoch < 2 ? '暗物质骨架上，星系还没长出来' : '冷暗物质骨架 → 星系形成'}
       </text>
       <text x="120" y="270" textAnchor="middle" fontSize="8" fill={C.mute} fontFamily={font}>
-        理论物理：把无穷展开成可算的阶
+        大规模数值模拟 · 星系与暗物质动力学
       </text>
     </Shell>
   )
@@ -840,8 +912,8 @@ export function SpeakerGlyph({ glyph }: { glyph: SpeakerGlyphKey }) {
       return <ChipFab />
     case 'scanning-probe':
       return <ScanningProbe />
-    case 'feynman':
-      return <Feynman />
+    case 'cosmic-web':
+      return <CosmicWeb />
     case 'inverse-design':
       return <InverseDesign />
     case 'driven-particles':

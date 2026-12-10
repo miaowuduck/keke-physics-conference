@@ -46,7 +46,7 @@ export type SpeakerGlyphKey =
   | 'qubit-gate'
   | 'chip-fab'
   | 'scanning-probe'
-  | 'feynman'
+  | 'cosmic-web'
   | 'inverse-design'
   | 'driven-particles'
 
@@ -313,11 +313,15 @@ export const speakers: Speaker[] = [
     name: '李昕易',
     pinyin: 'Xinyi Li',
     edition: '2027',
-    topic: 'cross',
-    glyph: 'feynman',
-    affiliation: '理论物理 · 强关联电子与超导',
-    background: '本科期间在顾威（Wei Ku）组研究强关联电子系统与超导理论。',
-    links: [{ label: '论文 arXiv:2408.03939', href: 'https://arxiv.org/abs/2408.03939' }],
+    topic: 'astro',
+    glyph: 'cosmic-web',
+    affiliation: '加州大学戴维斯分校 · 物理与天文学系博士生',
+    background:
+      'Andrew Wetzel 课题组，天体物理理论（宇宙学模拟）；本科在顾威组研究非常规超导与多体局化。',
+    links: [
+      { label: 'UC Davis 系名录', href: 'https://physics.ucdavis.edu/people/graduate-students' },
+      { label: '论文 arXiv:2408.03939', href: 'https://arxiv.org/abs/2408.03939' },
+    ],
     talkZh: '理论物理前沿报告',
     talkEn: 'Frontiers in Theoretical Physics',
   },
