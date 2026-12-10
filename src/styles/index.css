@@ -644,28 +644,47 @@
   }
 }
 
-/* ---------- speaker portraits ---------- */
+/* ---------- speaker glyphs ---------- */
 
-.portrait-shape {
-  transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  transform-origin: center;
+.glyph-fade {
+  animation: glyph-fade 420ms ease-out both;
 }
 
-.speaker-card:hover .portrait-shape,
-.speaker-card:focus-visible .portrait-shape,
-.speaker-card[aria-expanded='true'] .portrait-shape {
-  transform: rotate(var(--turn, 0deg));
+@keyframes glyph-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.speaker-panel {
-  transform: translateY(101%);
-  transition: transform 240ms ease-out;
+.glyph-flash {
+  animation: glyph-flash 520ms ease-out both;
 }
 
-.speaker-card:hover .speaker-panel,
-.speaker-card:focus-visible .speaker-panel,
-.speaker-card[aria-expanded='true'] .speaker-panel {
-  transform: translateY(0);
+@keyframes glyph-flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.speaker-card svg {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-fade,
+  .glyph-flash {
+    animation: none;
+  }
+
+  .speaker-card svg * {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ---------- schedule ---------- */

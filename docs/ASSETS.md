@@ -19,7 +19,7 @@
 ## 图像
 
 - **无照片、无位图人物。**
-- 讲者头像：`src/components/Portrait.tsx` 根据姓名 hash 生成的抽象 SVG，同一姓名永远生成同一图案。
+- 讲者图案：`src/components/SpeakerGlyph.tsx` 为八位讲者各绘制一支原生 SVG 互动图案（点击推进、拖动扫描、运行优化、键盘微调等），不加载任何位图；每人的母题与操作方式都不同。旧版按姓名 hash 生成的旋转肖像已移除。
 - 星野：`src/components/Starfield.tsx` 用确定性随机数生成。
 - 场地：**不绘制示意地图**。页面提供高德地图与 OpenStreetMap 的真实搜索链接，避免手绘图误导位置。
 - favicon：`public/favicon.svg` 手写 SVG，取自主徽记的星芒、裂痕与金环。

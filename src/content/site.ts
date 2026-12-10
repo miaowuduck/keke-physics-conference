@@ -39,11 +39,28 @@ export type Edition = {
   sessions: Session[]
 }
 
+/** 每位讲者对应一支专属的互动图案，见 src/components/SpeakerGlyph.tsx。 */
+export type SpeakerGlyphKey =
+  | 'autonomous-lab'
+  | 'renormalize'
+  | 'qubit-gate'
+  | 'chip-fab'
+  | 'scanning-probe'
+  | 'feynman'
+  | 'inverse-design'
+  | 'driven-particles'
+
+export type SpeakerLink = { label: string; href: string }
+
 export type Speaker = {
   name: string
   pinyin: string
   edition: EditionId
   topic: TopicKey
+  glyph: SpeakerGlyphKey
+  affiliation: string
+  background: string
+  links: SpeakerLink[]
   talkZh: string
   talkEn: string
 }
@@ -224,69 +241,115 @@ export const thisYear = {
 
 export const speakers: Speaker[] = [
   {
+    name: '周垚璋',
+    pinyin: 'Yaozhang Zhou',
+    edition: '2027',
+    topic: 'cross',
+    glyph: 'autonomous-lab',
+    affiliation: '魏茨曼科学研究所 · 物理系博士生',
+    background: 'Eli Zeldov 课题组，凝聚态物理。',
+    links: [
+      { label: '魏茨曼个人页', href: 'https://www.weizmann.ac.il/physics/yaozhang-zhou' },
+      { label: 'Pure 档案', href: 'https://weizmann.elsevierpure.com/en/persons/yaozhang-zhou/' },
+    ],
+    talkZh: 'AI 自主实验室：让机器自己设计并完成实验',
+    talkEn: 'AI Autonomous Lab',
+  },
+  {
     name: '王若丞',
     pinyin: 'Ruocheng Wang',
-    edition: '2026',
-    topic: 'quantum',
-    talkZh: 'QuanONet：用于微分方程求解的量子神经算子',
-    talkEn:
-      'QuanONet: Quantum Neural Operator with Application to Differential Equation',
-  },
-  {
-    name: '刘子丰',
-    pinyin: 'Zifeng Liu',
-    edition: '2026',
-    topic: 'quantum',
-    talkZh: '量子计算如何赋能拼车服务',
-    talkEn: 'How Quantum Computing Empowers Ridesharing Services',
-  },
-  {
-    name: '龚亦飞',
-    pinyin: 'Yifei Gong',
-    edition: '2026',
-    topic: 'astro',
-    talkZh: '射电星系偏振与法拉第效应',
-    talkEn: 'Radio Galaxy Polarization and the Faraday Effect',
-  },
-  {
-    name: '陈致真',
-    pinyin: 'Zhizhen Chen',
-    edition: '2026',
-    topic: 'condensed',
-    talkZh: '周期性驱动系统的相变与激发',
-    talkEn: 'Phase Transitions and Excitations in Periodically Driven Systems',
+    edition: '2027',
+    topic: 'cross',
+    glyph: 'renormalize',
+    affiliation: '上海交大人工智能学院 / 上海创智学院 · 博士生',
+    background: '严骏驰课题组，量子算法与机器学习。',
+    links: [
+      { label: '个人主页', href: 'https://wang-ruocheng.github.io/' },
+      { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=iLk8MskAAAAJ' },
+    ],
+    talkZh: '机器学习可以用来做重整化吗？',
+    talkEn: 'Can Machine Learning Do Renormalization?',
   },
   {
     name: '魏振宇',
     pinyin: 'Zhenyu Wei',
-    edition: '2026',
+    edition: '2027',
     topic: 'quantum',
-    talkZh: '集成光子离子阱处理器上的拉曼量子比特操作',
-    talkEn: 'Raman Qubit Operation on an Integrated Photonic Ion Trap Processor',
+    glyph: 'qubit-gate',
+    affiliation: 'UMass Amherst 物理系 · 博士生',
+    background: 'Robert Niffenegger 课题组，离子阱与集成光子量子计算。',
+    links: [
+      { label: 'UMass 成员页', href: 'https://www.umass.edu/physics/about/directory/zhenyu-wei' },
+      { label: '课题组主页', href: 'https://websites.umass.edu/rniffenegger/about/' },
+    ],
+    talkZh: '集成激光实现高保真单比特与两比特门',
+    talkEn: 'High-Fidelity Single- and Two-Qubit Gates with Integrated Lasers',
   },
   {
-    name: '赵奕祺',
-    pinyin: 'Yiqi Zhao',
-    edition: '2026',
+    name: '刘子丰',
+    pinyin: 'Zifeng Liu',
+    edition: '2027',
     topic: 'photonics',
-    talkZh: '可编程线性与非线性光子学',
-    talkEn: 'Programmable Linear and Nonlinear Photonics',
+    glyph: 'chip-fab',
+    affiliation: '香港大学电子工程系 · 博士生',
+    background: '汪涵课题组，二维半导体器件（MoS₂ / CIPS）与微纳加工。',
+    links: [],
+    talkZh: '我这半年横跳去手搓芯片的踩坑实录',
+    talkEn: 'Half a Year of Hand-Fabricating Chips: Field Notes on Pitfalls',
+  },
+  {
+    name: '缪婷文',
+    pinyin: 'Tingwen Miao',
+    edition: '2027',
+    topic: 'condensed',
+    glyph: 'scanning-probe',
+    affiliation: '上海交大李政道研究所 · 物理与天文学院博士生',
+    background: '贾金锋 / 郑浩团队，拓扑材料与低温扫描隧道显微镜。',
+    links: [{ label: '论文 arXiv:2509.03322', href: 'https://arxiv.org/abs/2509.03322' }],
+    talkZh: '低温扫描探针显微镜的搭建',
+    talkEn: 'Building a Low-Temperature Scanning Probe Microscope',
   },
   {
     name: '李昕易',
     pinyin: 'Xinyi Li',
-    edition: '2026',
-    topic: 'quantum',
-    talkZh: 'SU(N) 费米-哈伯德模型的量子蒙特卡洛模拟',
-    talkEn: 'Quantum Monte Carlo Simulations of SU(N) Fermi-Hubbard Model',
+    edition: '2027',
+    topic: 'cross',
+    glyph: 'feynman',
+    affiliation: '理论物理 · 强关联电子与超导',
+    background: '本科期间在顾威（Wei Ku）组研究强关联电子系统与超导理论。',
+    links: [{ label: '论文 arXiv:2408.03939', href: 'https://arxiv.org/abs/2408.03939' }],
+    talkZh: '理论物理前沿报告',
+    talkEn: 'Frontiers in Theoretical Physics',
   },
   {
-    name: '陈致博',
-    pinyin: 'Zhibo Chen',
-    edition: '2024',
-    topic: 'astro',
-    talkZh: '模拟银河系恒星形成过程',
-    talkEn: 'Modeling the star formation process of galaxies',
+    name: '赵奕祺',
+    pinyin: 'Yiqi Zhao',
+    edition: '2027',
+    topic: 'photonics',
+    glyph: 'inverse-design',
+    affiliation: '康奈尔大学应用与工程物理系 · 博士生',
+    background: 'Peter L. McMahon 课题组，可编程光子芯片与原位光子逆向设计。',
+    links: [
+      { label: 'McMahon 成员页', href: 'https://mcmahon.aep.cornell.edu/people.html' },
+      { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=uTkjk5oAAAAJ' },
+    ],
+    talkZh: '免光刻的原位光子学逆向设计',
+    talkEn: 'Lithography-Free In Situ Photonic Inverse Design',
+  },
+  {
+    name: '陈致真',
+    pinyin: 'Zhizhen Chen',
+    edition: '2027',
+    topic: 'condensed',
+    glyph: 'driven-particles',
+    affiliation: '上海交大李政道研究所 · 物理与天文学院博士生',
+    background: '蔡子课题组，非平衡态统计物理与周期驱动多体系统。',
+    links: [
+      { label: 'ORCID', href: 'https://orcid.org/0009-0001-9084-6346' },
+      { label: 'ResearchGate', href: 'https://www.researchgate.net/scientific-contributions/Zhizhen-Chen-2307552845' },
+    ],
+    talkZh: '非平衡态统计物理前沿',
+    talkEn: 'Frontiers in Non-Equilibrium Statistical Physics',
   },
 ]
 

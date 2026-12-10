@@ -316,19 +316,19 @@ function SpeakersSection() {
         <SectionHead
           number="03"
           title="讲者"
-          eyebrow="VOICES FROM 2024 & 2026"
+          eyebrow="VOICES FROM 2027"
         />
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-2xl text-[15px] leading-relaxed text-mute">
-            这里先放往届的八位讲者与他们的真实题目。2027
-            的讲者正在征集中——如果你有想聊的题目，欢迎邮件申报。
+            第三届的八位讲者，八个方向：自主实验室、机器学习与重整化、手搓芯片、
+            低温探针、逆向设计与非平衡统计。题目暂定，内容仍在打磨——以现场为准。
           </p>
           <a
             href={mailto('报告申报 - 姓名')}
             className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold underline underline-offset-4"
           >
-            2027 讲者征集中 →
+            还想讲 10 分钟？邮件申报 →
           </a>
         </div>
 
