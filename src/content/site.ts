@@ -41,11 +41,23 @@ export type Edition = {
 
 export type SpeakerLink = { label: string; href: string }
 
+/** 每位讲者一套独立的抽象构图，见 src/components/Portrait.tsx。 */
+export type SpeakerVisualKey =
+  | 'layered-stack'
+  | 'quantum-mesh'
+  | 'trapped-ion'
+  | 'nested-die'
+  | 'probe-contours'
+  | 'spiral-galaxy'
+  | 'prism-split'
+  | 'vortex-flow'
+
 export type Speaker = {
   name: string
   pinyin: string
   edition: EditionId
   topic: TopicKey
+  visual: SpeakerVisualKey
   affiliation: string
   background: string
   links: SpeakerLink[]
@@ -231,6 +243,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Yaozhang Zhou',
     edition: '2027',
     topic: 'condensed',
+    visual: 'layered-stack',
     affiliation: '魏茨曼科学研究所 · 物理系博士生',
     background: 'Eli Zeldov 课题组，凝聚态物理。',
     links: [
@@ -243,6 +256,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Ruocheng Wang',
     edition: '2027',
     topic: 'quantum',
+    visual: 'quantum-mesh',
     affiliation: '上海交大人工智能学院 / 上海创智学院 · 博士生',
     background: '严骏驰课题组，量子算法与机器学习。',
     links: [
@@ -255,6 +269,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Zhenyu Wei',
     edition: '2027',
     topic: 'quantum',
+    visual: 'trapped-ion',
     affiliation: 'UMass Amherst 物理系 · 博士生',
     background: 'Robert Niffenegger 课题组，离子阱与集成光子量子计算。',
     links: [
@@ -267,6 +282,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Zifeng Liu',
     edition: '2027',
     topic: 'photonics',
+    visual: 'nested-die',
     affiliation: '香港大学电子工程系 · 博士生',
     background: '汪涵课题组，二维半导体器件（MoS₂ / CIPS）与微纳加工。',
     links: [],
@@ -276,6 +292,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Tingwen Miao',
     edition: '2027',
     topic: 'condensed',
+    visual: 'probe-contours',
     affiliation: '上海交大李政道研究所 · 物理与天文学院博士生',
     background: '贾金锋 / 郑浩团队，拓扑材料与低温扫描隧道显微镜。',
     links: [{ label: '论文 arXiv:2509.03322', href: 'https://arxiv.org/abs/2509.03322' }],
@@ -285,6 +302,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Xinyi Li',
     edition: '2027',
     topic: 'astro',
+    visual: 'spiral-galaxy',
     affiliation: '加州大学戴维斯分校 · 物理与天文学系博士生',
     background:
       'Andrew Wetzel 课题组，天体物理理论（宇宙学模拟）；本科在顾威组研究非常规超导与多体局化。',
@@ -298,6 +316,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Yiqi Zhao',
     edition: '2027',
     topic: 'photonics',
+    visual: 'prism-split',
     affiliation: '康奈尔大学应用与工程物理系 · 博士生',
     background: 'Peter L. McMahon 课题组，可编程光子芯片与原位光子逆向设计。',
     links: [
@@ -310,6 +329,7 @@ export const speakers: Speaker[] = [
     pinyin: 'Zhizhen Chen',
     edition: '2027',
     topic: 'condensed',
+    visual: 'vortex-flow',
     affiliation: '上海交大李政道研究所 · 物理与天文学院博士生',
     background: '蔡子课题组，非平衡态统计物理与周期驱动多体系统。',
     links: [

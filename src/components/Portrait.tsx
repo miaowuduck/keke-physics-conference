@@ -4,7 +4,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { topics, type TopicKey } from '../content/site'
+import { topics, type SpeakerVisualKey, type TopicKey } from '../content/site'
 
 const BONE = '#E7E4D2'
 const GOLD = '#F0CE7B'
@@ -47,346 +47,573 @@ function starPath(cx: number, cy: number, radius: number) {
 
 type MotifProps = { random: () => number }
 
-function QuantumMotif({ random }: MotifProps) {
-  const cx = 118 + (random() - 0.5) * 14
-  const cy = 150 + (random() - 0.5) * 12
-  const tilt = (random() - 0.5) * 26
-  const orbits = [0, 1, 2].map((index) => ({
-    rx: 80 + index * 9,
-    ry: 27 + index * 4,
-    rotation: -30 + tilt + index * 31,
+/* 1 · 周垚璋 — 层状材料：叠起来的二维平面 ---------------------------- */
+
+function LayeredStack({ random }: MotifProps) {
+  const tilt = -7 + random() * 14
+  const count = 4 + Math.floor(random() * 2)
+  const hot = Math.floor(random() * count)
+  const pearls = Array.from({ length: 7 }, () => ({
+    x: 48 + random() * 144,
+    layer: Math.floor(random() * (count - 1)),
+    r: 1.4 + random() * 1.8,
+    gold: random() > 0.55,
   }))
 
   return (
+    <g transform={`rotate(${tilt} 120 150)`}>
+      {Array.from({ length: count }, (_, index) => {
+        const y = 100 + index * 27
+        const active = index === hot
+        return (
+          <g key={index}>
+            <path
+              d={`M 40 ${y + 20} L 200 ${y - 20} L 200 ${y - 8} L 40 ${y + 32} Z`}
+              fill={active ? GOLD : BONE}
+              opacity={active ? 0.82 : 0.1}
+            />
+            <path
+              d={`M 40 ${y + 20} L 200 ${y - 20}`}
+              fill="none"
+              stroke={active ? GOLD : BONE}
+              strokeOpacity={active ? 0.95 : 0.34}
+              strokeWidth={active ? 2.4 : 1.3}
+            />
+          </g>
+        )
+      })}
+
+      {pearls.map((pearl, index) => (
+        <circle
+          key={index}
+          cx={pearl.x}
+          cy={100 + pearl.layer * 27 + 13}
+          r={pearl.r}
+          fill={pearl.gold ? GOLD : BONE}
+          opacity="0.85"
+        />
+      ))}
+
+      <line x1="120" y1="66" x2="120" y2="238" stroke={VOLT} strokeOpacity="0.2" strokeDasharray="2 5" />
+    </g>
+  )
+}
+
+/* 2 · 王若丞 — 量子线路 / 神经网络的网状连接 -------------------------- */
+
+function QuantumMesh({ random }: MotifProps) {
+  const nodes = Array.from({ length: 9 }, (_, index) => {
+    const angle = (index / 9) * Math.PI * 2 - Math.PI / 2 + (random() - 0.5) * 0.3
+    const radius = 64 + (random() - 0.5) * 20
+    return {
+      x: 120 + Math.cos(angle) * radius,
+      y: 150 + Math.sin(angle) * radius * 0.94,
+      gold: random() > 0.58,
+      size: 2.6 + random() * 2.2,
+    }
+  })
+
+  return (
     <g>
-      <path
-        d={`M 22 ${cy + 76} C 58 ${cy + 42}, 80 ${cy + 108}, 120 ${
-          cy + 74
-        } S 182 ${cy + 40}, 218 ${cy + 74}`}
+      <ellipse cx="120" cy="150" rx="82" ry="58" fill="none" stroke={VOLT} strokeOpacity="0.16" />
+      <ellipse
+        cx="120"
+        cy="150"
+        rx="88"
+        ry="40"
         fill="none"
-        stroke={VOLT}
-        strokeOpacity="0.28"
-        strokeWidth="1.5"
+        stroke={BONE}
+        strokeOpacity="0.12"
+        transform="rotate(-24 120 150)"
       />
 
-      {orbits.map((orbit, orbitIndex) => (
-        <g
-          key={orbitIndex}
-          transform={`rotate(${orbit.rotation} ${cx} ${cy})`}
-        >
-          <ellipse
-            cx={cx}
-            cy={cy}
-            rx={orbit.rx}
-            ry={orbit.ry}
+      {nodes.map((node, index) => {
+        const next = nodes[(index + 1) % nodes.length]
+        const mx = (node.x + next.x) / 2 + (120 - (node.x + next.x) / 2) * 0.32
+        const my = (node.y + next.y) / 2 + (150 - (node.y + next.y) / 2) * 0.32
+        return (
+          <path
+            key={`edge-${index}`}
+            d={`M ${node.x} ${node.y} Q ${mx} ${my} ${next.x} ${next.y}`}
             fill="none"
-            stroke={orbitIndex === 0 ? BONE : VOLT}
-            strokeOpacity={0.85 - orbitIndex * 0.18}
-            strokeWidth={orbitIndex === 0 ? 2 : 1.4}
+            stroke={BONE}
+            strokeOpacity="0.22"
+            strokeWidth="1"
           />
-          {orbitIndex < 2 &&
-            Array.from({ length: 3 }, (_, particleIndex) => {
-              const angle = random() * Math.PI * 2
-              return (
-                <circle
-                  key={particleIndex}
-                  cx={cx + Math.cos(angle) * orbit.rx}
-                  cy={cy + Math.sin(angle) * orbit.ry}
-                  r={particleIndex === 0 ? 3.2 : 2.2}
-                  fill={particleIndex === 0 ? GOLD : BONE}
-                  style={{ mixBlendMode: 'screen' }}
-                />
-              )
-            })}
+        )
+      })}
+
+      {nodes.map((node, index) => (
+        <g key={`spoke-${index}`}>
+          <line
+            x1="120"
+            y1="150"
+            x2={node.x}
+            y2={node.y}
+            stroke={node.gold ? GOLD : VOLT}
+            strokeOpacity="0.3"
+            strokeWidth="1"
+          />
+          <circle cx={node.x} cy={node.y} r={node.size} fill={node.gold ? GOLD : BONE} />
+          <circle
+            cx={node.x}
+            cy={node.y}
+            r={node.size + 4}
+            fill="none"
+            stroke={node.gold ? GOLD : BONE}
+            strokeOpacity="0.2"
+          />
         </g>
       ))}
 
-      <circle cx={cx} cy={cy} r="25" fill="none" stroke={BONE} strokeOpacity="0.5" />
-      <circle cx={cx} cy={cy} r="16" fill={GOLD} />
-      <circle cx={cx} cy={cy} r="4" fill={DEEP} />
+      <circle cx="120" cy="150" r="9" fill={GOLD} />
+      <circle cx="120" cy="150" r="16" fill="none" stroke={GOLD} strokeOpacity="0.35" />
     </g>
   )
 }
 
-function AstroMotif({ random }: MotifProps) {
-  const cx = 118 + (random() - 0.5) * 12
-  const cy = 158 + (random() - 0.5) * 10
-  const radius = 54 + random() * 10
-  const tilt = -22 + (random() - 0.5) * 20
+/* 3 · 魏振宇 — 离子阱：中心离子被电极托住，激光汇入 -------------------- */
 
-  const stars = Array.from({ length: 8 }, () => ({
-    x: 22 + random() * 196,
-    y: 22 + random() * 250,
-    r: 3 + random() * 3.4,
-    gold: random() > 0.5,
-    opacity: 0.45 + random() * 0.45,
-  }))
+function TrappedIon({ random }: MotifProps) {
+  const ionX = 120 + (random() - 0.5) * 10
+  const ionY = 146 + (random() - 0.5) * 8
+  const rays = [
+    { color: GOLD, from: [18, 236], dy: -6 },
+    { color: VOLT, from: [18, 262], dy: 4 },
+    { color: EMBER, from: [18, 210], dy: -14 },
+  ]
 
   return (
     <g>
-      {stars.map((star, index) => (
-        <path
+      <path
+        d="M 62 92 Q 40 146 62 204"
+        fill="none"
+        stroke={BONE}
+        strokeOpacity="0.6"
+        strokeWidth="3"
+      />
+      <path
+        d="M 178 92 Q 200 146 178 204"
+        fill="none"
+        stroke={BONE}
+        strokeOpacity="0.6"
+        strokeWidth="3"
+      />
+
+      {[30, 46, 62].map((radius) => (
+        <circle
+          key={radius}
+          cx={ionX}
+          cy={ionY}
+          r={radius}
+          fill="none"
+          stroke={VOLT}
+          strokeOpacity={0.28 - radius * 0.002}
+          strokeDasharray={radius === 46 ? '3 4' : undefined}
+        />
+      ))}
+
+      {rays.map((ray) => (
+        <line
+          key={ray.color}
+          x1={ray.from[0]}
+          y1={ray.from[1]}
+          x2={ionX - 12}
+          y2={ionY + ray.dy}
+          stroke={ray.color}
+          strokeOpacity="0.8"
+          strokeWidth="1.6"
+        />
+      ))}
+
+      <circle cx={ionX} cy={ionY} r="17" fill={GOLD} />
+      <circle cx={ionX} cy={ionY} r="7" fill={DEEP} />
+      <circle cx={ionX} cy={ionY} r="3" fill={BONE} />
+
+      {Array.from({ length: 4 }, (_, index) => (
+        <circle
           key={index}
-          d={starPath(star.x, star.y, star.r)}
-          fill={star.gold ? GOLD : BONE}
-          opacity={star.opacity}
+          cx={64 + index * 42}
+          cy="224"
+          r="1.6"
+          fill={BONE}
+          opacity="0.4"
+        />
+      ))}
+    </g>
+  )
+}
+
+/* 4 · 刘子丰 — 手搓芯片：嵌套的芯片 die 与引脚 ------------------------ */
+
+function NestedDie({ random }: MotifProps) {
+  const base = random() * 18
+  const sizes = [158, 126, 94, 62]
+  const hotCell = Math.floor(random() * 9)
+
+  return (
+    <g>
+      {Array.from({ length: 12 }, (_, index) => {
+        const angle = (index / 12) * Math.PI * 2
+        return (
+          <line
+            key={index}
+            x1={120 + Math.cos(angle) * 84}
+            y1={150 + Math.sin(angle) * 84}
+            x2={120 + Math.cos(angle) * 95}
+            y2={150 + Math.sin(angle) * 95}
+            stroke={BONE}
+            strokeOpacity="0.45"
+            strokeWidth="2"
+          />
+        )
+      })}
+
+      {sizes.map((size, index) => (
+        <rect
+          key={size}
+          x={120 - size / 2}
+          y={150 - size / 2}
+          width={size}
+          height={size}
+          rx="4"
+          fill="none"
+          stroke={index === 0 ? BONE : VOLT}
+          strokeOpacity={index === 0 ? 0.5 : 0.3}
+          strokeWidth={index === 0 ? 1.8 : 1.1}
+          transform={`rotate(${base + index * 8} 120 150)`}
+        />
+      ))}
+
+      <g transform={`rotate(${base} 120 150)`} opacity="0.8">
+        {Array.from({ length: 9 }, (_, index) => {
+          const column = index % 3
+          const row = Math.floor(index / 3)
+          const active = index === hotCell
+          return (
+            <rect
+              key={index}
+              x={120 - 27 + column * 19}
+              y={150 - 27 + row * 19}
+              width="15"
+              height="15"
+              fill={active ? GOLD : BONE}
+              opacity={active ? 0.95 : 0.14}
+            />
+          )
+        })}
+      </g>
+
+      <rect
+        x="72"
+        y="102"
+        width="96"
+        height="96"
+        fill="none"
+        stroke={GOLD}
+        strokeOpacity="0.25"
+        strokeDasharray="3 4"
+        transform={`rotate(${base + 16} 120 150)`}
+      />
+    </g>
+  )
+}
+
+/* 5 · 缪婷文 — 低温探针：针尖与等高线地形 ---------------------------- */
+
+function ProbeContours({ random }: MotifProps) {
+  const peakX = 116 + (random() - 0.5) * 20
+  const peakY = 196 + (random() - 0.5) * 10
+
+  return (
+    <g>
+      <path d="M 120 44 L 104 88 L 136 88 Z" fill={BONE} opacity="0.85" />
+      <line x1="120" y1="30" x2="120" y2="44" stroke={BONE} strokeOpacity="0.5" />
+      <line
+        x1="120"
+        y1="88"
+        x2="120"
+        y2={peakY - 16}
+        stroke={GOLD}
+        strokeOpacity="0.7"
+        strokeDasharray="2 4"
+      />
+
+      {Array.from({ length: 6 }, (_, index) => {
+        const radius = 16 + index * 17
+        return (
+          <ellipse
+            key={index}
+            cx={peakX}
+            cy={peakY}
+            rx={radius}
+            ry={radius * 0.52}
+            fill="none"
+            stroke={index === 2 ? GOLD : VOLT}
+            strokeOpacity={index === 2 ? 0.7 : 0.32 - index * 0.03}
+            strokeWidth={index === 2 ? 1.8 : 1.1}
+            transform={`rotate(-16 ${peakX} ${peakY})`}
+          />
+        )
+      })}
+
+      <circle cx="120" cy={peakY} r="2.6" fill={GOLD} />
+
+      {Array.from({ length: 5 }, (_, index) => (
+        <rect
+          key={index}
+          x={40 + random() * 160}
+          y={60 + random() * 190}
+          width="2.2"
+          height="2.2"
+          fill={BONE}
+          opacity="0.28"
         />
       ))}
 
       <path
-        d="M 24 264 C 64 238, 88 286, 132 258"
-        fill="none"
+        d="M 40 236 L 200 236"
         stroke={BONE}
-        strokeOpacity="0.28"
-        strokeWidth="1.5"
-      />
-
-      <circle cx={cx} cy={cy} r={radius} fill={GOLD} />
-      <circle
-        cx={cx - radius * 0.36}
-        cy={cy - radius * 0.34}
-        r={radius * 0.88}
-        fill={DEEP}
-        opacity="0.3"
-      />
-
-      <g transform={`rotate(${tilt} ${cx} ${cy})`} fill="none">
-        <ellipse
-          cx={cx}
-          cy={cy}
-          rx={radius + 42}
-          ry={radius * 0.22}
-          stroke={VOLT}
-          strokeWidth="3"
-        />
-        <ellipse
-          cx={cx}
-          cy={cy}
-          rx={radius + 52}
-          ry={radius * 0.28}
-          stroke={BONE}
-          strokeOpacity="0.35"
-          strokeWidth="1.5"
-        />
-      </g>
-
-      <circle cx={cx + radius + 22} cy={cy - radius - 14} r="7" fill={BONE} />
-      <circle
-        cx={cx + radius + 22}
-        cy={cy - radius - 14}
-        r="11"
-        fill="none"
-        stroke={BONE}
-        strokeOpacity="0.35"
+        strokeOpacity="0.18"
+        strokeDasharray="1 4"
       />
     </g>
   )
 }
 
-function PhotonicsMotif({ random }: MotifProps) {
-  const px = 120 + (random() - 0.5) * 14
-  const py = 172 + (random() - 0.5) * 8
-  const entryY = py + 30 + (random() - 0.5) * 10
-  const exits = [
-    { y: py - 44, color: GOLD },
-    { y: py + 2, color: VOLT },
-    { y: py + 48, color: EMBER },
+/* 6 · 李昕易 — 星系形成：旋臂与宇宙网 --------------------------------- */
+
+function SpiralGalaxy({ random }: MotifProps) {
+  const arms = 3
+  const tilt = -0.35 + (random() - 0.5) * 0.2
+
+  const spokes = Array.from({ length: 4 }, (_, index) => {
+    const angle = (index / 4) * Math.PI * 2 + random() * 0.5
+    const radius = 96 + random() * 14
+    return {
+      x: 120 + Math.cos(angle) * radius,
+      y: 150 + Math.sin(angle) * radius * 0.78,
+    }
+  })
+
+  return (
+    <g transform={`rotate(${-8 + random() * 16} 120 150)`}>
+      <g transform={`rotate(${tilt * 57.3} 120 150)`}>
+        {Array.from({ length: arms }, (_, arm) => {
+          const offset = (arm / arms) * Math.PI * 2
+          return Array.from({ length: 22 }, (_, step) => {
+            const t = step / 21
+            const radius = 7 + 66 * t
+            const angle = offset + t * 3.5
+            const x = 120 + Math.cos(angle) * radius
+            const y = 150 + Math.sin(angle) * radius * 0.9
+            return (
+              <circle
+                key={`${arm}-${step}`}
+                cx={x}
+                cy={y}
+                r={2.4 - t * 1.1}
+                fill={step < 8 ? GOLD : BONE}
+                opacity={0.75 - t * 0.35}
+              />
+            )
+          })
+        })}
+      </g>
+
+      <circle cx="120" cy="150" r="16" fill={GOLD} opacity="0.22" />
+      <circle cx="120" cy="150" r="6" fill={BONE} />
+
+      {spokes.map((spoke, index) => (
+        <g key={index}>
+          <line
+            x1="120"
+            y1="150"
+            x2={spoke.x}
+            y2={spoke.y}
+            stroke={VOLT}
+            strokeOpacity="0.28"
+            strokeWidth="1"
+          />
+          <rect
+            x={spoke.x - 2.4}
+            y={spoke.y - 2.4}
+            width="4.8"
+            height="4.8"
+            fill={VOLT}
+            opacity="0.7"
+          />
+        </g>
+      ))}
+    </g>
+  )
+}
+
+/* 7 · 赵奕祺 — 逆向设计：分光棱镜与干涉条纹 --------------------------- */
+
+function PrismSplit({ random }: MotifProps) {
+  const py = 168 + (random() - 0.5) * 8
+  const beams = [
+    { color: GOLD, to: [224, py - 52] },
+    { color: VOLT, to: [224, py] },
+    { color: EMBER, to: [224, py + 48] },
   ]
 
   return (
     <g>
       {Array.from({ length: 7 }, (_, index) => (
-        <rect
+        <line
           key={index}
-          x={170 + index * 8}
-          y={34}
-          width={index % 2 === 0 ? 4 : 2}
-          height={232}
-          fill={BONE}
-          opacity="0.08"
+          x1={176 + index * 7}
+          y1="54"
+          x2={176 + index * 7}
+          y2="246"
+          stroke={BONE}
+          strokeOpacity="0.08"
+          strokeWidth={index % 2 === 0 ? 2.4 : 1}
         />
       ))}
 
-      <path
-        d={`M 18 ${entryY} L ${px - 30} ${py + 10}`}
-        stroke={GOLD}
-        strokeWidth="3"
-      />
+      <line x1="18" y1={py + 46} x2="98" y2={py + 8} stroke={GOLD} strokeWidth="2.4" />
+      <circle cx="98" cy={py + 8} r="2.6" fill={GOLD} />
 
       <polygon
-        points={`${px - 30},${py + 26} ${px + 30},${py + 26} ${px},${py - 34}`}
+        points={`98,${py + 24} 142,${py + 24} 120,${py - 28}`}
         fill="none"
         stroke={BONE}
-        strokeWidth="2.5"
+        strokeWidth="2.2"
       />
 
-      <g style={{ mixBlendMode: 'screen' }}>
-        {exits.map((exit, index) => (
-          <g key={index}>
-            <path
-              d={`M ${px + 9} ${py + 7} L 222 ${exit.y}`}
-              stroke={exit.color}
-              strokeWidth="2.5"
-            />
-            <circle
-              cx={px + 9 + (222 - px - 9) * 0.55}
-              cy={py + 7 + (exit.y - py - 7) * 0.55}
-              r="2.4"
-              fill={exit.color}
-            />
-          </g>
-        ))}
-      </g>
-
-      <circle cx={px - 30} cy={py + 10} r="3.2" fill={GOLD} />
-    </g>
-  )
-}
-
-function CondensedMotif({ random }: MotifProps) {
-  const columns = 4
-  const rows = 5
-  const gap = 38
-  const ox = 63 + (random() - 0.5) * 8
-  const oy = 74 + (random() - 0.5) * 8
-  const defect = Math.floor(random() * columns * rows)
-  const tilt = (random() - 0.5) * 6
-
-  return (
-    <g>
-      <g transform={`rotate(${tilt} 120 150)`}>
-        {Array.from({ length: columns * rows }, (_, index) => {
-          const column = index % columns
-          const row = Math.floor(index / columns)
-          const x = ox + column * gap
-          const y = oy + row * gap
-          const isDefect = index === defect
-          return (
-            <rect
-              key={index}
-              x={x - 5}
-              y={y - 5}
-              width="10"
-              height="10"
-              fill={isDefect ? GOLD : BONE}
-              opacity={isDefect ? 1 : 0.4}
-              style={isDefect ? { mixBlendMode: 'screen' } : undefined}
-            />
-          )
-        })}
-
-        {Array.from({ length: columns }, (_, index) => (
+      {beams.map((beam) => (
+        <g key={beam.color}>
           <line
-            key={`column-${index}`}
-            x1={ox + index * gap}
-            y1={oy - 18}
-            x2={ox + index * gap}
-            y2={oy + (rows - 1) * gap + 18}
-            stroke={VOLT}
-            strokeOpacity="0.18"
+            x1="132"
+            y1={py - 2}
+            x2={beam.to[0]}
+            y2={beam.to[1]}
+            stroke={beam.color}
+            strokeWidth="2"
           />
-        ))}
-        {Array.from({ length: rows }, (_, index) => (
-          <line
-            key={`row-${index}`}
-            x1={ox - 18}
-            y1={oy + index * gap}
-            x2={ox + (columns - 1) * gap + 18}
-            y2={oy + index * gap}
-            stroke={VOLT}
-            strokeOpacity="0.18"
+          <circle
+            cx={132 + (beam.to[0] - 132) * 0.55}
+            cy={py - 2 + (beam.to[1] - (py - 2)) * 0.55}
+            r="2"
+            fill={beam.color}
           />
-        ))}
-      </g>
+        </g>
+      ))}
 
-      <path
-        d="M 18 252 C 58 222, 80 282, 120 252 S 180 222, 222 252"
-        fill="none"
-        stroke={GOLD}
-        strokeWidth="2"
-        opacity="0.8"
-      />
-    </g>
-  )
-}
-
-function CrossMotif({ random }: MotifProps) {
-  const cx = 110 + (random() - 0.5) * 16
-  const cy = 150 + (random() - 0.5) * 12
-  const radius = 48 + random() * 10
-  const rotation = -20 + random() * 40
-
-  return (
-    <g>
-      <circle
-        cx={cx - radius * 0.35}
-        cy={cy - radius * 0.15}
-        r={radius}
-        fill={VOLT}
-        opacity="0.85"
-        style={{ mixBlendMode: 'screen' }}
-      />
-      <rect
-        x={cx - radius * 0.2}
-        y={cy - radius * 0.7}
-        width={radius * 1.4}
-        height={radius * 1.4}
-        fill={GOLD}
-        opacity="0.85"
-        transform={`rotate(${rotation} ${cx} ${cy})`}
-        style={{ mixBlendMode: 'screen' }}
-      />
-      <polygon
-        points={`${cx + 50},${cy + 18} ${cx + 102},${cy + 98} ${
-          cx - 2
-        },${cy + 98}`}
-        fill={BONE}
-        opacity="0.8"
-        style={{ mixBlendMode: 'screen' }}
-      />
-
-      {Array.from({ length: 4 }, (_, index) => (
-        <path
+      {Array.from({ length: 5 }, (_, index) => (
+        <circle
           key={index}
-          d={starPath(
-            40 + random() * 160,
-            40 + random() * 200,
-            5 + random() * 5,
-          )}
-          fill={index === 0 ? GOLD : BONE}
-          opacity="0.75"
+          cx={30 + index * 14}
+          cy={70 + index * 5}
+          r="1.4"
+          fill={BONE}
+          opacity="0.35"
         />
       ))}
     </g>
   )
 }
 
-function renderMotif(topic: TopicKey, random: () => number): ReactNode {
-  switch (topic) {
-    case 'quantum':
-      return <QuantumMotif random={random} />
-    case 'astro':
-      return <AstroMotif random={random} />
-    case 'photonics':
-      return <PhotonicsMotif random={random} />
-    case 'condensed':
-      return <CondensedMotif random={random} />
-    default:
-      return <CrossMotif random={random} />
+/* 8 · 陈致真 — 非平衡：被驱动的涡旋流场 ------------------------------- */
+
+function VortexFlow({ random }: MotifProps) {
+  const cx = 120
+  const cy = 150
+  const spin = random() > 0.5 ? 1 : -1
+
+  return (
+    <g>
+      {Array.from({ length: 3 }, (_, arm) => {
+        const offset = (arm / 3) * Math.PI * 2 + random() * 0.4
+        const points: string[] = []
+        for (let step = 0; step <= 28; step += 1) {
+          const t = step / 28
+          const radius = 14 + 72 * t
+          const angle = offset + spin * t * 3.1
+          const x = cx + Math.cos(angle) * radius
+          const y = cy + Math.sin(angle) * radius * 0.9
+          points.push(`${step === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`)
+        }
+        return (
+          <path
+            key={arm}
+            d={points.join(' ')}
+            fill="none"
+            stroke={arm === 1 ? GOLD : BONE}
+            strokeOpacity={arm === 1 ? 0.65 : 0.32}
+            strokeWidth={arm === 1 ? 1.9 : 1.2}
+          />
+        )
+      })}
+
+      {Array.from({ length: 16 }, (_, index) => {
+        const angle = random() * Math.PI * 2
+        const radius = 16 + random() * 80
+        return (
+          <circle
+            key={index}
+            cx={cx + Math.cos(angle) * radius}
+            cy={cy + Math.sin(angle) * radius * 0.9}
+            r={1.2 + random() * 1.4}
+            fill={index % 4 === 0 ? GOLD : BONE}
+            opacity="0.6"
+          />
+        )
+      })}
+
+      <circle cx={cx} cy={cy} r="7" fill="none" stroke={VOLT} strokeOpacity="0.5" />
+      <circle cx={cx} cy={cy} r="2" fill={BONE} opacity="0.7" />
+
+      <path
+        d="M 34 226 Q 120 210 206 226"
+        fill="none"
+        stroke={EMBER}
+        strokeOpacity="0.35"
+        strokeWidth="1.2"
+        strokeDasharray="4 4"
+      />
+    </g>
+  )
+}
+
+function renderVisual(visual: SpeakerVisualKey, random: () => number): ReactNode {
+  switch (visual) {
+    case 'layered-stack':
+      return <LayeredStack random={random} />
+    case 'quantum-mesh':
+      return <QuantumMesh random={random} />
+    case 'trapped-ion':
+      return <TrappedIon random={random} />
+    case 'nested-die':
+      return <NestedDie random={random} />
+    case 'probe-contours':
+      return <ProbeContours random={random} />
+    case 'spiral-galaxy':
+      return <SpiralGalaxy random={random} />
+    case 'prism-split':
+      return <PrismSplit random={random} />
+    case 'vortex-flow':
+      return <VortexFlow random={random} />
   }
 }
 
 export function Portrait({
   name,
   topic,
+  visual,
 }: {
   name: string
   topic: TopicKey
+  visual: SpeakerVisualKey
 }) {
   const { motif, dust, sparks, tilt } = useMemo(() => {
-    const random = mulberry32(hashName(`${name}:${topic}`))
-    const motif = renderMotif(topic, random)
-    const tilt = (random() - 0.5) * 7
+    const random = mulberry32(hashName(`${name}:${visual}`))
+    const motif = renderVisual(visual, random)
+    const tilt = (random() - 0.5) * 5
+
     const dust = Array.from({ length: 12 }, () => ({
       x: 18 + random() * 204,
       y: 18 + random() * 264,
@@ -394,14 +621,16 @@ export function Portrait({
       gold: random() > 0.5,
       opacity: 0.1 + random() * 0.16,
     }))
+
     const sparks = Array.from({ length: 5 }, () => ({
       x: 26 + random() * 188,
       y: 26 + random() * 244,
       radius: 3 + random() * 4,
       gold: random() > 0.4,
     }))
+
     return { motif, dust, sparks, tilt }
-  }, [name, topic])
+  }, [name, visual])
 
   const [pos, setPos] = useState({ x: 0, y: 0 })
 

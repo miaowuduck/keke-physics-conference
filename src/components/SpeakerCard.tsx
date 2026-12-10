@@ -9,7 +9,11 @@ export function SpeakerCard({ speaker }: { speaker: Speaker }) {
   return (
     <article className="speaker-card group relative flex flex-col border-b-2 border-r-2 border-line bg-night transition-colors hover:bg-deep/40">
       <div className="relative aspect-[4/5] overflow-hidden border-b-2 border-line">
-        <Portrait name={speaker.name} topic={speaker.topic} />
+        <Portrait
+          name={speaker.name}
+          topic={speaker.topic}
+          visual={speaker.visual}
+        />
         <span
           className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 bg-night/85 px-1.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.12em] backdrop-blur-sm"
           style={{ color: topic.color }}
