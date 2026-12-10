@@ -57,7 +57,7 @@ export function SpeakerCard({ speaker }: { speaker: Speaker }) {
           {speaker.background}
         </p>
 
-        <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+        <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
           {speaker.links.length > 0 ? (
             speaker.links.map((link) => (
               <a
@@ -73,6 +73,9 @@ export function SpeakerCard({ speaker }: { speaker: Speaker }) {
             ))
           ) : (
             <span className="font-mono text-[9px] text-mute/60">暂无公开学术主页</span>
+          )}
+          {!speaker.homepage && speaker.links.length > 0 && (
+            <span className="font-mono text-[9px] text-mute/60">暂无个人主页</span>
           )}
         </div>
       </div>
