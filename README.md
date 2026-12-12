@@ -35,6 +35,8 @@ npm run preview  # 预览生产构建
 - `/pages/news-2026-12-01.html` — 新闻详情（最后召集：报名截止）
 - `/pages/news-2026-12-04.html` — 新闻详情（最后一天：报名问卷关闭）
 - `/pages/news-2026-12-10.html` — 新闻详情（活动预热：机器学习可以用来做重整化吗？）
+- `/pages/news-2026-12-11.html` — 新闻详情（活动预热：把激光器搬到离子旁边）
+- `/pages/news-2026-12-12.html` — 新闻详情（活动预热：不用光刻机，用光“画”出光子芯片）
 
 ## 改内容
 
@@ -82,6 +84,7 @@ npm run preview  # 预览生产构建
 - 2027 腾讯会议号与密码
 - **新闻**：内容集中在 `src/content/news.ts`。每条新闻需要：一篇独立 HTML 入口（放在 `pages/`）、在 `newsArticles` 中登记、并在 `vite.config.ts` 的 `rollupOptions.input` 里加入对应 HTML。
 - **新闻图片**：`public/images/news/` 使用 AVIF / WebP / JPEG 三套格式与多尺寸 `srcset`，并优先加载首屏图；新增图片请一并生成压缩版本。
+- **交互图**：`svg` 区块由 `src/components/Figures.tsx` 的 `ArticleFigure` 调度到 `AiFigures` / `RgFigures` / `IonFigures` / `PicFigures`，全部为原生 SVG + React 控件，不加载位图；正文内可一键放大。
 - 2027 议程与讲者
 - 公众号二维码、照片直播链接（原素材未存档）
 

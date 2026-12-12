@@ -17,6 +17,8 @@ export default defineConfig({
         newsLastCall: 'pages/news-2026-12-01.html',
         newsLastDay: 'pages/news-2026-12-04.html',
         newsRg: 'pages/news-2026-12-10.html',
+        newsIon: 'pages/news-2026-12-11.html',
+        newsPic: 'pages/news-2026-12-12.html',
       },
     },
   },

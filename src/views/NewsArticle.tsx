@@ -1,12 +1,14 @@
-import { useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
   CalendarDays,
   Mail,
   MapPin,
+  Maximize2,
   RotateCcw,
   Video,
+  X,
 } from 'lucide-react'
 import { Header } from '../components/Header'
 import { ArticleFigure } from '../components/Figures'
@@ -26,6 +28,29 @@ import {
 } from '../content/news'
 import { link } from '../lib/paths'
 
+/** 极简行内标记：**加粗** 与 *斜体*，其余按原文输出。 */
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
+
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) {
+          return (
+            <strong key={index} className="font-semibold text-bone">
+              {part.slice(2, -2)}
+            </strong>
+          )
+        }
+        if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) {
+          return <em key={index}>{part.slice(1, -1)}</em>
+        }
+        return <Fragment key={index}>{part}</Fragment>
+      })}
+    </>
+  )
+}
+
 function Figure({
   image,
   wide = false,
@@ -37,22 +62,110 @@ function Figure({
 }) {
   return (
     <figure className={`my-9 ${wide ? 'md:-mx-10' : ''}`}>
-      <div className="overflow-hidden border-2 border-line bg-deep">
-        <NewsPicture
-          image={image}
-          priority={priority}
-          className="h-auto w-full object-cover"
-        />
+      <div className={image.width < 700 ? 'mx-auto max-w-[520px]' : ''}>
+        <div className="overflow-hidden border-2 border-line bg-deep">
+          <NewsPicture
+            image={image}
+            priority={priority}
+            className="h-auto w-full object-cover"
+          />
+        </div>
+        <figcaption className="mt-3 flex flex-col gap-1 border-l-2 border-gold pl-3 text-[12.5px] leading-relaxed text-mute sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <span>{image.caption}</span>
+          {image.credit && (
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-mute/70">
+              {image.credit}
+            </span>
+          )}
+        </figcaption>
       </div>
-      <figcaption className="mt-3 flex flex-col gap-1 border-l-2 border-gold pl-3 text-[12.5px] leading-relaxed text-mute sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-        <span>{image.caption}</span>
-        {image.credit && (
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-mute/70">
-            {image.credit}
-          </span>
-        )}
-      </figcaption>
     </figure>
+  )
+}
+
+type SvgBlockData = Extract<NewsBlock, { type: 'svg' }>
+
+/** 交互图：正文内嵌一份，另提供全屏放大，方便手机上平移查看。 */
+function SvgBlock({ block }: { block: SvgBlockData }) {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+    }
+  }, [open])
+
+  return (
+    <>
+      <figure className="my-9">
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-mute">
+            INTERACTIVE / 可交互
+          </span>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center gap-1.5 border border-line px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-gold transition-colors hover:border-gold hover:bg-gold hover:text-night"
+          >
+            <Maximize2 size={11} strokeWidth={2} />
+            放大
+          </button>
+        </div>
+        <div className="overflow-hidden border-2 border-line bg-deep">
+          <ArticleFigure name={block.name} title={block.title} />
+        </div>
+        <figcaption className="mt-3 flex flex-col gap-1 border-l-2 border-gold pl-3 text-[12.5px] leading-relaxed text-mute sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <span>{block.caption}</span>
+          {block.credit && (
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-mute/70">
+              {block.credit}
+            </span>
+          )}
+        </figcaption>
+      </figure>
+
+      {open && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`放大查看：${block.title}`}
+          className="fixed inset-0 z-[90] flex flex-col bg-[#0B1024]/[0.98]"
+        >
+          <div className="flex items-center justify-between gap-4 border-b-2 border-line px-4 py-3">
+            <p className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.14em] text-gold">
+              图表放大 · 可左右滑动
+            </p>
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setOpen(false)}
+              className="inline-flex shrink-0 items-center gap-1.5 border border-line px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-bone hover:border-gold hover:text-gold"
+            >
+              <X size={13} strokeWidth={2} />
+              关闭
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-auto p-3 sm:p-6">
+            <div className="mx-auto min-w-[760px] max-w-6xl">
+              <div className="overflow-hidden border-2 border-line bg-deep">
+                <ArticleFigure name={block.name} title={block.title} />
+              </div>
+              <p className="mt-3 border-l-2 border-gold pl-3 text-[12.5px] leading-relaxed text-mute">
+                {block.caption}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 
@@ -132,7 +245,7 @@ function Block({ block }: { block: NewsBlock }) {
     case 'p':
       return (
         <p className="mt-5 text-[16.5px] leading-[1.95] text-bone/85">
-          {block.text}
+          <RichText text={block.text} />
         </p>
       )
     case 'h2':
@@ -174,28 +287,14 @@ function Block({ block }: { block: NewsBlock }) {
                     {item.title}
                   </strong>
                 )}
-                {item.text}
+                <RichText text={item.text} />
               </span>
             </li>
           ))}
         </ul>
       )
     case 'svg':
-      return (
-        <figure className="my-9">
-          <div className="overflow-hidden border-2 border-line bg-deep">
-            <ArticleFigure name={block.name} title={block.title} />
-          </div>
-          <figcaption className="mt-3 flex flex-col gap-1 border-l-2 border-gold pl-3 text-[12.5px] leading-relaxed text-mute sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-            <span>{block.caption}</span>
-            {block.credit && (
-              <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-mute/70">
-                {block.credit}
-              </span>
-            )}
-          </figcaption>
-        </figure>
-      )
+      return <SvgBlock block={block} />
     case 'flow':
       return (
         <div className="my-8 border-2 border-line bg-deep/40 p-5">
@@ -262,8 +361,18 @@ function Block({ block }: { block: NewsBlock }) {
           >
             “
           </span>
+          {block.label && (
+            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+              {block.label}
+            </p>
+          )}
+          {block.original && (
+            <p className="mb-4 border-l-2 border-line pl-4 font-mono text-[12.5px] leading-relaxed text-mute">
+              {block.original}
+            </p>
+          )}
           <p className="display text-[clamp(22px,2.8vw,32px)] font-extrabold leading-snug text-bone [text-wrap:balance]">
-            {block.text}
+            <RichText text={block.text} />
           </p>
           {block.cite && (
             <cite className="mt-3 block font-mono text-[10.5px] uppercase not-italic tracking-[0.16em] text-mute">
@@ -271,6 +380,112 @@ function Block({ block }: { block: NewsBlock }) {
             </cite>
           )}
         </blockquote>
+      )
+    case 'note':
+      return (
+        <aside className="my-8 border-l-2 border-gold bg-deep/40 px-5 py-4">
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-gold">
+            NOTE / 物理小抄
+          </p>
+          <p className="display mt-2 text-[17px] font-extrabold leading-snug text-bone">
+            {block.title}
+          </p>
+          <p className="mt-2 text-[13.5px] leading-[1.85] text-mute">
+            <RichText text={block.text} />
+          </p>
+        </aside>
+      )
+    case 'stage':
+      return (
+        <div className="my-10 flex flex-col gap-3 border-y-2 border-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+          <div className="flex items-baseline gap-3">
+            <span className="display tabular text-[clamp(26px,3vw,34px)] font-black leading-none text-gold">
+              {block.value}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-bone">
+              {block.label}
+            </span>
+          </div>
+          <p className="max-w-md text-[12.5px] leading-relaxed text-mute sm:text-right">
+            {block.note}
+          </p>
+        </div>
+      )
+    case 'paper':
+      return (
+        <div className="my-9 border-2 border-gold/60 bg-gold/[0.04] p-5">
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-gold">
+            PAPER / 论文
+          </p>
+          <p className="display mt-2 text-[19px] font-extrabold leading-snug text-bone">
+            {block.title}
+          </p>
+          <p className="mt-2 text-[12px] leading-relaxed text-mute">
+            {block.authors}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+            <span className="font-mono text-[10.5px] tracking-[0.06em] text-mute">
+              {block.meta}
+            </span>
+            {block.href && (
+              <a
+                href={block.href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-gold underline underline-offset-4 hover:text-bone"
+              >
+                arXiv →
+              </a>
+            )}
+          </div>
+        </div>
+      )
+    case 'speaker':
+      return (
+        <section className="my-12 border-2 border-gold bg-deep/50">
+          <p className="border-b-2 border-gold bg-gold px-5 py-2.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-night">
+            SPEAKER · 讲者
+          </p>
+          <div className="p-5">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="display text-[26px] font-black leading-none">
+                {block.name}
+              </h3>
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-mute">
+                {block.pinyin}
+              </span>
+            </div>
+            <p className="mt-2 font-mono text-[10.5px] tracking-[0.04em] text-gold">
+              {block.affiliation}
+            </p>
+            <p className="mt-3 text-[13.5px] leading-[1.85] text-bone/80">
+              <RichText text={block.bio} />
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {block.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="border border-line px-2 py-0.5 font-mono text-[9.5px] text-mute"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-3">
+              {block.links.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-gold underline underline-offset-4 hover:text-bone"
+                >
+                  {item.label} →
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
       )
     case 'figure':
       return <Figure image={block.image} wide={block.wide} />
@@ -538,7 +753,7 @@ function ArticleBody({ article }: { article: NewsArticleData }) {
                 'font-medium',
               ].join(' ')}
             >
-              {text}
+              <RichText text={text} />
             </p>
           ))}
         </div>
