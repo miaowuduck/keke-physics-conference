@@ -10,6 +10,7 @@ import {
   Video,
 } from 'lucide-react'
 import { Header } from '../components/Header'
+import { CampusMap } from '../components/CampusMap'
 import { LogoRing, LogoStar } from '../components/LogoMark'
 import { PosterHeadline } from '../components/PosterHeadline'
 import { Starfield } from '../components/Starfield'
@@ -321,7 +322,7 @@ function SpeakersSection() {
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-2xl text-[15px] leading-relaxed text-mute">
-            第三届的八位讲者，来自凝聚态、量子、光子与天体等方向。
+            第三届的七位讲者，来自凝聚态、量子、光子与天体等方向。
             汇报题目尚未确定，确定后会在网站与公众号公布。
           </p>
           <a
@@ -418,52 +419,48 @@ function VenueSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden border-2 border-line bg-deep p-6 md:p-8">
-              <LogoRing
-                size={460}
-                className="pointer-events-none absolute -right-28 -top-28 text-gold opacity-[0.1]"
-              />
-              <div className="relative">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-2 border-b-0 border-line bg-deep/60 px-5 py-4">
+              <div>
                 <p className="eyebrow flex items-center gap-2 text-gold">
                   <LogoStar size={9} />
                   ROOM
                 </p>
-                <p className="display mt-3 text-[clamp(80px,14vw,160px)] font-black leading-none text-gold">
+                <p className="display mt-1 text-[clamp(48px,7vw,76px)] font-black leading-none text-gold">
                   {venue.room}
                 </p>
-                <p className="display mt-3 text-[20px] font-extrabold leading-tight">
+              </div>
+              <div className="text-right">
+                <p className="display text-[16px] font-extrabold leading-tight">
                   {venue.roomLabel}
                 </p>
-                <p className="mt-2 font-mono text-[11px] leading-relaxed text-mute">
-                  {venue.address}
+                <p className="mt-1 font-mono text-[10.5px] leading-relaxed tracking-[0.04em] text-mute">
+                  光彪楼 · 东区大转盘西北侧
                 </p>
               </div>
+            </div>
 
-              <div className="relative mt-8 border-t-2 border-line pt-4">
-                {venue.mapLinks.length > 0 ? (
-                  <>
-                    <p className="text-[13px] leading-relaxed text-mute">
-                      地图链接会打开真实地图，搜索“上海交通大学致远学院”。校园较大，建议预留步行时间。
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-3">
-                      {venue.mapLinks.map((link) => (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex h-10 items-center border-2 border-line px-3 font-mono text-[10.5px] uppercase tracking-[0.08em] text-bone transition-colors hover:border-gold hover:text-gold"
-                        >
-                          {link.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <p className="text-[13px] leading-relaxed text-mute">
-                    会场确定后，将在这里更新地图、入校路线与签到指引。
+            <CampusMap />
+
+            <div className="border-2 border-t-0 border-line bg-deep/60 p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-[12.5px] leading-relaxed text-mute sm:hidden">
+                    小屏可左右滑动查看地图。
                   </p>
-                )}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {venue.mapLinks.map((mapLink) => (
+                    <a
+                      key={mapLink.label}
+                      href={mapLink.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-9 items-center border-2 border-line px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-bone transition-colors hover:border-gold hover:text-gold"
+                    >
+                      {mapLink.label} ↗
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -513,15 +510,13 @@ export function Home() {
     ...(site.dateISO
       ? {
           startDate: site.dateISO,
-          endDate: new Date(
-            Date.parse(site.dateISO) + 4 * 60 * 60 * 1000,
-          ).toISOString(),
+          endDate: site.dateEndISO,
         }
       : {}),
     eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     description:
-      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。2026 年 12 月 19 日（周六）19:00（暂定）举行，具体地点待定。',
+      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。2026 年 12 月 19 日（周六）17:00–23:30，在致远学院 204 ClassIn 全球教室举行。',
     ...(venue.tbd
       ? {}
       : {

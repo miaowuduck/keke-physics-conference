@@ -2,8 +2,8 @@
 
 第三届「咯咯物理奇妙夜」官方网站。中文为主，保留 2024 与 2026 两届完整议程。
 
-- 活动时间：2026 年 12 月 19 日（周六），具体时段待定
-- 地点：待定（以组委会通知为准）
+- 活动时间：2026 年 12 月 19 日（周六）17:00–23:30
+- 地点：致远学院 204 ClassIn 全球教室（上海交通大学闵行校区 · 老校园地图中的光彪楼）
 - 线上：待定（会议方式与会议号会前公布）
 - 报名：发送邮件至 <phyconf@163.com>，主题注明“报名 - 姓名”（问卷收集已停止）
 
@@ -44,7 +44,9 @@ npm run preview  # 预览生产构建
 
 常见修改：
 
-- **改活动日期**：改 `site.dateISO` 与 `site.dateLabel` / `site.dateLong`。首页倒计时、JSON-LD、日历下载都会跟着变。
+- **改活动日期**：改 `site.dateISO` / `site.dateEndISO` 与 `site.dateLabel` / `site.dateLong`。首页倒计时、JSON-LD、日历下载都会跟着变。
+- **改地点**：改 `site.venue` / `site.address`、`venue`（会场名、入校路线、地图链接）与 `editions` 中 2027 的 `venue`。校园地图在 `src/components/CampusMap.tsx`。
+- **改校园地图**：几何数据在 `data/guangbiao/`（建筑、运动场、道路、水系、绿地、POI，来自上海交大校园地图）。改动后运行 `python scripts/generate-campus-map.py` 重新生成 `src/content/campusMapData.ts`。
 - **报名方式**：`site.registrationUrl` 已设为报名邮件（`mailto:`，主题“报名 - 姓名”）；文案集中在 `attend` 与 `tiers`。问卷收集已停止，不再使用外部问卷链接。
 - **公布腾讯会议号**：改 `site.online`，以及 `editions` 中 2027 的 `online`。
 - **上线 2027 议程**：往 `editions` 里 2027 的 `sessions` 数组添加场次，`status` 改为 `past`（或保留 upcoming），议程页会自动出现年份 tab 内容。
@@ -105,10 +107,15 @@ src/
   content/
     site.ts                     会议内容与所有站点文案
     news.ts                     新闻内容与图片数据
+    campusMapData.ts            校园地图几何（由脚本生成）
   lib/                          路径、格式化、hooks 等工具
   styles/
     index.css                   配色、字体、组件类、动效
     fonts.ts                    字体导入
+
+data/                           校园地图原始 GeoJSON / SHP
+scripts/
+  generate-campus-map.py        投影、简化地图并生成 campusMapData.ts
 
 docs/                           项目文档（内容存档、素材许可）
 public/                         favicon、logo、图片、旧链接跳转页、robots、sitemap

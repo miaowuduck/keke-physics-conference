@@ -21,7 +21,7 @@
 - **无照片、无位图人物。**
 - 讲者图案：`src/components/Portrait.tsx` 依姓名与研究方向生成抽象 SVG（量子轨道、天体、光子、晶格、交叉五类母题），同一姓名永远生成同一构图；三层元素随鼠标位置产生视差，不做点击或悬停旋转。不加载任何位图。
 - 星野：`src/components/Starfield.tsx` 用确定性随机数生成。
-- 场地：**不绘制示意地图**。页面提供高德地图与 OpenStreetMap 的真实搜索链接，避免手绘图误导位置。
+- 场地：`src/components/CampusMap.tsx` 以原生 SVG 绘制东区校园示意图（取自 VibeFather 原版地图的平涂街区、45° 排线、道路绘制动画、金色定位针、指北针与比例尺）。几何来自 `data/guangbiao/` 的上海交大校园地图数据（建筑、运动场、道路、水系、绿地），由 `scripts/generate-campus-map.py` 投影简化后写入 `src/content/campusMapData.ts`；地图标注“非比例尺”，同时保留高德 / 百度 / 交大校园地图的真实链接。
 - favicon：`public/favicon.svg` 手写 SVG，取自主徽记的星芒、裂痕与金环。
 - 主徽记：`public/images/logo_mark.svg`，由 `code_artifact.html` 的金属烤漆徽章扁平化而来，配色对齐站点夜蓝 / 金 / 骨白。站内通过 `src/components/LogoMark.tsx` 内联渲染，并复用其开场与退场动效。
 - 第二届徽记：`public/images/logo_2026-128/192.{avif,webp,png}`，由原 `logo_main.svg` 光栅化并压缩，用于 2026 往届卡片 64px 位置；原 SVG 保留作历史存档，页面不再加载。

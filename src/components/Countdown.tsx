@@ -5,8 +5,6 @@ import { pad2 } from '../lib/format'
 import { downloadIcs } from '../lib/ics'
 import { LogoOrbits, LogoStar } from './LogoMark'
 
-const EVENT_HOURS = 4
-
 export function Countdown() {
   const target = useMemo(() => {
     const parsed = Date.parse(site.dateISO)
@@ -21,8 +19,11 @@ export function Countdown() {
 
   const hasDate = target !== null
   const targetMs = target ?? 0
+  const parsedEnd = Date.parse(site.dateEndISO)
+  const eventEnd = Number.isNaN(parsedEnd)
+    ? targetMs + 6.5 * 60 * 60 * 1000
+    : parsedEnd
   const diff = targetMs - now
-  const eventEnd = targetMs + EVENT_HOURS * 60 * 60 * 1000
   const live = hasDate && now >= targetMs && now < eventEnd
   const ended = hasDate && now >= eventEnd
 
@@ -36,13 +37,12 @@ export function Countdown() {
 
   const startCalendar = () => {
     if (target === null) return
-    const end = new Date(target + EVENT_HOURS * 60 * 60 * 1000).toISOString()
     downloadIcs({
       title: `${site.nameZh} 2027 · ${site.editionZh}`,
-      description: `${site.nameEn} 2027。${site.venue}。${site.online}。`,
+      description: `${site.nameEn} 2027。${site.dateLong}。${site.venue}。${site.online}。`,
       location: `${site.venue}，${site.address}`,
       startISO: site.dateISO,
-      endISO: end,
+      endISO: site.dateEndISO,
       filename: 'keke-physics-night-2027.ics',
     })
   }

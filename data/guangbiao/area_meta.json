@@ -1,0 +1,50 @@
+{
+  "center": {
+    "lon": 121.42993734166667,
+    "lat": 31.025069324659466
+  },
+  "guangbiao_polygon_bbox": {
+    "lon_min": 121.4295351,
+    "lat_min": 31.0245663,
+    "lon_max": 121.4303384,
+    "lat_max": 31.0256263
+  },
+  "area_bbox_lonlat": {
+    "lon_min": 121.424695,
+    "lat_min": 31.020547,
+    "lon_max": 121.435179,
+    "lat_max": 31.029591
+  },
+  "area_size_approx_m": 1000,
+  "sources": {
+    "buildings": "https://map.sjtu.edu.cn/jmap/getOutlineOfBuilding",
+    "pois": "https://map.sjtu.edu.cn/jmap/getMarkers",
+    "roads": "https://map.sjtu.edu.cn/jmap/getLayer (layerId=32 '道路')",
+    "walking_paths": "https://map.sjtu.edu.cn/jmap/getLayer (layerId=12 '慢行校园')",
+    "closed_roads": "https://map.sjtu.edu.cn/jmap/getLayer (layerId=19 '封闭道路')",
+    "bus_routes": "https://map.sjtu.edu.cn/jmap/getLayer (layerId=16 '校园巴士')",
+    "base_raster": "https://map.sjtu.edu.cn/geoserver/jmap/wms layer jmap:minhang_2d (MBTiles)"
+  },
+  "guangbiao_properties": {
+    "id": 190,
+    "name": "光彪楼",
+    "name_en": "Kuang Piu Building",
+    "feature_type": "building",
+    "aliases": [
+      "光彪楼",
+      "致远学院"
+    ],
+    "poi_categories": [
+      "学生活动场所",
+      "捐赠建筑",
+      "理科",
+      "AED"
+    ],
+    "name_source": "poi_inside",
+    "area_m2": 3977.8,
+    "centroid_lon": 121.4299029,
+    "centroid_lat": 31.0252184,
+    "is_guangbiao": true,
+    "distance_to_guangbiao_m": 16.8
+  }
+}
