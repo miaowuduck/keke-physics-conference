@@ -717,6 +717,19 @@ dialog[open] {
   transform-origin: center;
 }
 
+@keyframes campus-route-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.campus-route-dash {
+  animation: campus-route-flow 1.2s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
