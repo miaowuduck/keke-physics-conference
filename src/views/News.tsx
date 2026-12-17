@@ -97,7 +97,7 @@ export function News() {
                         2026.12.19
                       </p>
                       <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.12em] text-bone/80">
-                        17:00–23:30 · 204 ClassIn
+                        17:00–24:00 · 204 ClassIn
                       </p>
                     </div>
                   </div>

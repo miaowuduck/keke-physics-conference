@@ -117,7 +117,7 @@ export const topicOrder: TopicKey[] = [
 const CONTACT_EMAIL = 'phyconf@163.com'
 const REGISTRATION_SUBJECT = '报名 - 2027 咯咯物理奇妙夜'
 const EVENT_START_ISO = '2026-12-19T17:00:00+08:00'
-const EVENT_END_ISO = '2026-12-19T23:30:00+08:00'
+const EVENT_END_ISO = '2026-12-20T00:00:00+08:00'
 
 export const site = {
   brand: 'KEKE',
@@ -129,8 +129,8 @@ export const site = {
   dateISO: EVENT_START_ISO,
   dateEndISO: EVENT_END_ISO,
   dateLabel: '2026.12.19',
-  dateLong: '2026 年 12 月 19 日（周六）17:00–23:30',
-  timeLabel: '17:00–23:30',
+  dateLong: '2026 年 12 月 19 日（周六）17:00–24:00',
+  timeLabel: '17:00–24:00',
   venue: '致远学院 204 ClassIn 全球教室',
   address: '上海交通大学闵行校区 · 东川路 800 号',
   online: '线上参会方式待定',
@@ -159,7 +159,7 @@ export const nav = [
 export const hero = {
   meta: [
     'N°03 — 第三届 · 物理 · 夜谈',
-    '2026.12.19 17:00–23:30',
+    '2026.12.19 17:00–24:00',
     '致远学院 204 ClassIn',
   ],
   kicker: 'THIRD EDITION · 2027',
@@ -179,7 +179,7 @@ export const hero = {
 }
 
 export const marquee = [
-  '2026.12.19 17:00–23:30',
+  '2026.12.19 17:00–24:00',
   '致远学院 204 ClassIn 全球教室',
   '第三届',
   '量子计算',
@@ -194,7 +194,7 @@ export const marquee = [
 export const about = {
   eyebrow: 'ABOUT THE NIGHT',
   statement:
-    '“咯咯物理奇妙夜”是致远物理咯咯主办的年度学术盛会。2024 年，我们点亮第一次；2025 年，第二次共振；第三届定档 2026 年 12 月 19 日（周六）17:00–23:30，在致远学院 204 ClassIn 全球教室第三次相聚。',
+    '“咯咯物理奇妙夜”是致远物理咯咯主办的年度学术盛会。2024 年，我们点亮第一次；2025 年，第二次共振；第三届定档 2026 年 12 月 19 日（周六）17:00–24:00，在致远学院 204 ClassIn 全球教室第三次相聚。',
   statement2:
     '我们彼此以“咯咯”相称——这既是身份的标记，也是对学术初心的温柔致敬：在好奇心的引力场里，持续探索、持续发声。',
   label: 'WHY COME',
@@ -205,7 +205,7 @@ export const about = {
     },
     {
       title: '一个夜晚',
-      body: '线下会场已定：致远学院 204 ClassIn 全球教室，17:00 入场、23:30 结束；线上参会方式确定后第一时间公布。报告之间有中场休息，也有足够长的自由讨论——问题不必等到散场。',
+      body: '线下会场已定：致远学院 204 ClassIn 全球教室，17:00 入场、24:00 结束；线上参会方式确定后第一时间公布。报告之间有中场休息，也有足够长的自由讨论——问题不必等到散场。',
     },
     {
       title: '专业而风趣',
@@ -218,9 +218,9 @@ export const thisYear = {
   eyebrow: 'THE 2027 NIGHT',
   title: '第三届，第三次共振。',
   intro:
-    '活动定于 12 月 19 日（周六）17:00–23:30，在致远学院 204 ClassIn 全球教室举行；线上参会方式确定后会在网站和公众号公布。活动免费，需提前报名。',
+    '活动定于 12 月 19 日（周六）17:00–24:00，在致远学院 204 ClassIn 全球教室举行；线上参会方式确定后会在网站和公众号公布。活动免费，需提前报名。',
   facts: [
-    { icon: 'calendar', label: '时间', value: '2026.12.19 17:00–23:30' },
+    { icon: 'calendar', label: '时间', value: '2026.12.19 17:00–24:00' },
     {
       icon: 'map',
       label: '线下',
@@ -236,14 +236,14 @@ export const thisYear = {
       body: '开放报告申报与参会意向登记，确定大致的主题分布。',
     },
     {
-      date: '待定',
+      date: '12.17',
       title: '议程公布',
-      body: '确认报告顺序、时长与线上会议号，并在网站更新。',
+      body: '八场报告、中场休息与自由讨论的时间表已在议程页公布。',
     },
     {
       date: '12.19',
       title: '第三届奇妙夜',
-      body: '17:00 入场，23:30 结束；报告安排以组委会后续通知为准。',
+      body: '17:00 入场，24:00 结束；报告安排以组委会后续通知为准。',
     },
   ],
   cta: { label: '报名参会', href: site.registrationUrl },
@@ -351,6 +351,118 @@ export const speakers: Speaker[] = [
       { label: 'ORCID', href: 'https://orcid.org/0009-0001-9084-6346' },
       { label: 'ResearchGate', href: 'https://www.researchgate.net/scientific-contributions/Zhizhen-Chen-2307552845' },
     ],
+  },
+  {
+    name: '缪婷文',
+    pinyin: 'Tingwen Miao',
+    edition: '2027',
+    topic: 'condensed',
+    visual: 'probe-contours',
+    affiliation: '上海交大李政道研究所 / 物理与天文学院 · 2023 级本科直博生',
+    background:
+      '郑浩课题组，凝聚态物理。十八个月从零搭建极低温强磁场 AFM/STM 联用系统，主导国产首台套落地，专利在审。',
+    links: [],
+  },
+]
+
+const sessions2027: Session[] = [
+  {
+    id: '2027-01',
+    start: '19:00',
+    end: '19:40',
+    kind: 'talk',
+    topic: 'condensed',
+    titleZh: 'AI autonomous lab',
+    titleEn: 'AI Autonomous Lab',
+    speaker: '周垚璋',
+  },
+  {
+    id: '2027-02',
+    start: '19:40',
+    end: '19:55',
+    kind: 'talk',
+    topic: 'quantum',
+    titleZh: '机器学习可以用来做重整化吗？',
+    titleEn: 'Can Machine Learning Do Renormalization?',
+    speaker: '王若丞',
+  },
+  {
+    id: '2027-03',
+    start: '19:55',
+    end: '20:15',
+    kind: 'talk',
+    topic: 'condensed',
+    titleZh: '题目待定',
+    titleEn: 'Title to be announced',
+    speaker: '陈致真',
+  },
+  {
+    id: '2027-04',
+    start: '20:15',
+    end: '20:25',
+    kind: 'talk',
+    topic: 'condensed',
+    titleZh: '我这半年横跳去手搓芯片的踩坑实录',
+    titleEn: 'Half a Year of Hand-Fabricating Chips: Field Notes on Pitfalls',
+    speaker: '刘子丰',
+  },
+  {
+    id: '2027-05',
+    start: '20:25',
+    end: '20:50',
+    kind: 'break',
+    topic: 'break',
+    titleZh: '中场休息',
+    titleEn: 'Intermission',
+  },
+  {
+    id: '2027-06',
+    start: '20:50',
+    end: '21:05',
+    kind: 'talk',
+    topic: 'quantum',
+    titleZh: '集成激光实现高保真单比特与两比特门',
+    titleEn: 'High fidelity single- and two-qubit gates using integrated laser',
+    speaker: '魏振宇',
+  },
+  {
+    id: '2027-07',
+    start: '21:05',
+    end: '21:20',
+    kind: 'talk',
+    topic: 'astro',
+    titleZh: '题目待定',
+    titleEn: 'Title to be announced',
+    speaker: '李昕易',
+  },
+  {
+    id: '2027-08',
+    start: '21:20',
+    end: '21:30',
+    kind: 'talk',
+    topic: 'condensed',
+    titleZh: '低温扫描探针显微镜的搭建',
+    titleEn: 'Building a Low-Temperature Scanning Probe Microscope',
+    speaker: '缪婷文',
+  },
+  {
+    id: '2027-09',
+    start: '21:30',
+    end: '21:55',
+    kind: 'talk',
+    topic: 'photonics',
+    titleZh: '免光刻的原位光子学逆向设计',
+    titleEn: 'Lithography-free in situ photonic inverse design',
+    speaker: '赵奕祺',
+  },
+  {
+    id: '2027-10',
+    start: '21:55',
+    end: '',
+    kind: 'discussion',
+    topic: 'break',
+    titleZh: '自由讨论',
+    titleEn: 'Open discussion',
   },
 ]
 
@@ -630,18 +742,18 @@ export const editions: Edition[] = [
     status: 'upcoming',
     dateISO: EVENT_START_ISO,
     dateLabel: '2026.12.19',
-    dateLong: '2026 年 12 月 19 日（周六）17:00–23:30',
+    dateLong: '2026 年 12 月 19 日（周六）17:00–24:00',
     venue: '致远学院 204 ClassIn 全球教室',
     online: '线上方式待定',
     intro:
-      '议程正在征集中。线下场次定于 12 月 19 日 17:00–23:30，在致远学院 204 ClassIn 全球教室举行；报告申报与参会报名同步开放。',
-    stats: { talks: 0, span: '17:00–23:30', topics: '征集中' },
+      '议程已公布：八场报告、中场休息与自由讨论。线下场次定于 12 月 19 日 17:00–24:00，在致远学院 204 ClassIn 全球教室举行。',
+    stats: { talks: 8, span: '19:00–21:55', topics: '4 类' },
     highlights: [
-      '第三届，2026 年 12 月 19 日（周六）17:00–23:30',
+      '8 场报告 + 中场休息 + 自由讨论',
+      '第三届，2026 年 12 月 19 日（周六）17:00–24:00',
       '线下：致远学院 204 ClassIn 全球教室',
-      '线上参会方式待定 · 报告申报与议程编排进行中',
     ],
-    sessions: [],
+    sessions: sessions2027,
   },
   {
     id: '2026',
@@ -688,12 +800,12 @@ export const editions: Edition[] = [
 ]
 
 export const schedulePage = {
-  meta: ['咯咯物理奇妙夜', '2026.12.19 17:00–23:30', '往届时间为北京时间'],
+  meta: ['咯咯物理奇妙夜', '2026.12.19 17:00–24:00', '往届时间为北京时间'],
   kicker: 'THREE YEARS',
   word: 'AGENDA',
   titleZh: '议程',
   intro:
-    '2027 议程正在征集中。线下场次定于 12 月 19 日 17:00–23:30，在致远学院 204 ClassIn 全球教室举行。下方保留 2026 与 2024 两届完整议程，可按年份与议题筛选。',
+    '2027 议程已公布：八场报告，19:00 开始；线下场次 12 月 19 日 17:00–24:00 在致远学院 204 ClassIn 全球教室举行。可切换 2027 / 2026 / 2024 并按议题筛选。',
   emptyTitle: '2027 议程正在征集中',
   emptyBody:
     '报告申报与议程编排同步进行。欢迎把题目和摘要发到 phyconf@163.com，主题注明“报告申报 - 姓名”。',
@@ -766,7 +878,7 @@ export const tiers: {
     tone: 'gold',
     desc: '现场座位 · 中场茶歇 · 自由讨论',
     detail:
-      '12 月 19 日 17:00–23:30，致远学院 204 ClassIn 全球教室。报名请发送邮件至 phyconf@163.com。',
+      '12 月 19 日 17:00–24:00，致远学院 204 ClassIn 全球教室。报名请发送邮件至 phyconf@163.com。',
     cta: '邮件报名',
     featured: true,
     subject: REGISTRATION_SUBJECT,
@@ -941,7 +1053,7 @@ export const cta = {
 
 export const footer = {
   tagline:
-    '2026.12.19 17:00–23:30 · 致远学院 204 ClassIn 全球教室 · 免费参会',
+    '2026.12.19 17:00–24:00 · 致远学院 204 ClassIn 全球教室 · 免费参会',
   organizer: '主办：上海交通大学物理学院 / 致远学院 · 致远物理咯咯',
   columns: [
     {

@@ -322,8 +322,8 @@ function SpeakersSection() {
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-2xl text-[15px] leading-relaxed text-mute">
-            第三届的七位讲者，来自凝聚态、量子、光子与天体等方向。
-            汇报题目尚未确定，确定后会在网站与公众号公布。
+            第三届的八位讲者，来自凝聚态、量子、光子与天体等方向。
+            完整议程已在议程页公布。
           </p>
           <a
             href={mailto('报告申报 - 姓名')}
@@ -516,7 +516,7 @@ export function Home() {
     eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     description:
-      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。2026 年 12 月 19 日（周六）17:00–23:30，在致远学院 204 ClassIn 全球教室举行。',
+      '第三届咯咯物理奇妙夜：量子、天体、光子与凝聚态的年度夜谈。2026 年 12 月 19 日（周六）17:00–24:00，在致远学院 204 ClassIn 全球教室举行。',
     ...(venue.tbd
       ? {}
       : {
