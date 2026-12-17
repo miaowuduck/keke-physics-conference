@@ -672,19 +672,19 @@ function RegistrationCard() {
       />
       <div className="relative">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-night/70">
-          Registration
+          Attendance
         </p>
         <p className="display mt-2 flex items-baseline gap-2 font-black leading-none">
-          <span className="text-[54px]">MAIL</span>
+          <span className="text-[54px]">WALK IN</span>
         </p>
         <p className="mt-2 text-[13px] font-medium leading-snug text-night/80">
-          报名问卷已停止收集。请发送邮件至 phyconf@163.com，主题注明“报名 - 姓名”；报告申报请附题目与摘要。
+          无需报名，欢迎直接 walk in。想作报告请发送邮件至 phyconf@163.com，附题目与摘要，主题注明“报告申报 - 姓名”。
         </p>
         <a
           href={mailto(site.registrationSubject)}
           className="btn-ink mt-5 h-12 w-full text-[14px]"
         >
-          邮件报名
+          邮件申报报告
           <ArrowRight className="btn-arrow h-4 w-4" strokeWidth={2} />
         </a>
       </div>
@@ -726,7 +726,7 @@ function DesignCard() {
         href={registrationNews.href}
         className="mt-4 flex items-center justify-between border-t border-line pt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-gold hover:text-bone"
       >
-        阅读报名公告
+        阅读活动公告
         <ArrowRight size={14} strokeWidth={1.75} />
       </a>
     </div>
@@ -783,7 +783,7 @@ function ArticleBody({ article }: { article: NewsArticleData }) {
             href={mailto(site.registrationSubject)}
             className="btn-gold mt-4 w-full lg:hidden"
           >
-            邮件报名
+            邮件申报报告
             <ArrowRight className="btn-arrow h-4 w-4" strokeWidth={2} />
           </a>
         )}

@@ -115,7 +115,7 @@ export const topicOrder: TopicKey[] = [
 ]
 
 const CONTACT_EMAIL = 'phyconf@163.com'
-const REGISTRATION_SUBJECT = '报名 - 2027 咯咯物理奇妙夜'
+const REPORT_SUBJECT = '报告申报 - 姓名'
 const EVENT_START_ISO = '2026-12-19T17:00:00+08:00'
 const EVENT_END_ISO = '2026-12-20T00:00:00+08:00'
 
@@ -133,10 +133,10 @@ export const site = {
   timeLabel: '17:00–24:00',
   venue: '致远学院 204 ClassIn 全球教室',
   address: '上海交通大学闵行校区 · 东川路 800 号',
-  online: '线上参会方式待定',
+  online: '腾讯会议 232-844-392 · 密码 123456',
   email: CONTACT_EMAIL,
-  registrationUrl: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(REGISTRATION_SUBJECT)}`,
-  registrationSubject: REGISTRATION_SUBJECT,
+  registrationUrl: link('#attend'),
+  registrationSubject: REPORT_SUBJECT,
   siteUrl: 'https://miaowuduck.github.io/keke-physics-conference/',
   copyright: '© 2019–2026 致远物理咯咯 · 上海交通大学物理学院致远学院',
   creditUrl: 'https://vibefather.ai/t/design-conference-website',
@@ -168,7 +168,7 @@ export const hero = {
   titleEn: 'Keke Physics Night 2027',
   intro:
     '第三届奇妙夜。一个晚上，把量子、天体、光子与凝聚态带到一起——专业，但不失风趣。',
-  primary: { label: '报名参会', href: site.registrationUrl },
+  primary: { label: '欢迎直接 walk in', href: site.registrationUrl },
   secondary: { label: '查看三年议程', href: link('pages/schedule.html') },
   stats: [
     { value: '03', label: '第三届' },
@@ -186,8 +186,8 @@ export const marquee = [
   '天体物理',
   '光子学',
   '凝聚态',
-  '线上参会待定',
-  '免费参会',
+  '线上腾讯会议 232-844-392',
+  '无需报名 · 直接 walk in',
   '专业而不失风趣',
 ]
 
@@ -205,7 +205,7 @@ export const about = {
     },
     {
       title: '一个夜晚',
-      body: '线下会场已定：致远学院 204 ClassIn 全球教室，17:00 入场、24:00 结束；线上参会方式确定后第一时间公布。报告之间有中场休息，也有足够长的自由讨论——问题不必等到散场。',
+      body: '线下会场已在致远学院 204 ClassIn 全球教室，17:00 入场、24:00 结束；线上同步通过腾讯会议 232-844-392（密码 123456）进行。活动免费，无需报名，欢迎直接 walk in。报告之间有中场休息，也有足够长的自由讨论——问题不必等到散场。',
     },
     {
       title: '专业而风趣',
@@ -218,7 +218,7 @@ export const thisYear = {
   eyebrow: 'THE 2027 NIGHT',
   title: '第三届，第三次共振。',
   intro:
-    '活动定于 12 月 19 日（周六）17:00–24:00，在致远学院 204 ClassIn 全球教室举行；线上参会方式确定后会在网站和公众号公布。活动免费，需提前报名。',
+    '活动定于 12 月 19 日（周六）17:00–24:00，在致远学院 204 ClassIn 全球教室举行；线上同步通过腾讯会议 232-844-392（密码 123456）进行。活动免费，无需报名，欢迎直接 walk in。',
   facts: [
     { icon: 'calendar', label: '时间', value: '2026.12.19 17:00–24:00' },
     {
@@ -226,14 +226,14 @@ export const thisYear = {
       label: '线下',
       value: '致远学院 204 ClassIn 全球教室',
     },
-    { icon: 'online', label: '线上', value: '待定（会前公布）' },
-    { icon: 'ticket', label: '参会', value: '免费 · 需提前报名' },
+    { icon: 'online', label: '线上', value: '腾讯会议 232-844-392 · 密码 123456' },
+    { icon: 'ticket', label: '参会', value: '免费 · 无需报名 · 直接 walk in' },
   ],
   timeline: [
     {
       date: '11 月',
-      title: '征稿与报名',
-      body: '开放报告申报与参会意向登记，确定大致的主题分布。',
+      title: '报告申报',
+      body: '开放报告申报；参会无需报名，欢迎直接 walk in。',
     },
     {
       date: '12.17',
@@ -246,7 +246,7 @@ export const thisYear = {
       body: '17:00 入场，24:00 结束；报告安排以组委会后续通知为准。',
     },
   ],
-  cta: { label: '报名参会', href: site.registrationUrl },
+  cta: { label: '欢迎直接 walk in', href: site.registrationUrl },
   calendarLabel: '添加到日历',
 }
 
@@ -744,14 +744,15 @@ export const editions: Edition[] = [
     dateLabel: '2026.12.19',
     dateLong: '2026 年 12 月 19 日（周六）17:00–24:00',
     venue: '致远学院 204 ClassIn 全球教室',
-    online: '线上方式待定',
+    online: '腾讯会议 232-844-392 · 密码 123456',
     intro:
-      '议程已公布：八场报告、中场休息与自由讨论。线下场次定于 12 月 19 日 17:00–24:00，在致远学院 204 ClassIn 全球教室举行。',
+      '议程已公布：八场报告、中场休息与自由讨论。线下场次定于 12 月 19 日 17:00–24:00，在致远学院 204 ClassIn 全球教室举行；线上同步通过腾讯会议 232-844-392（密码 123456）进行。',
     stats: { talks: 8, span: '19:00–21:55', topics: '4 类' },
     highlights: [
       '8 场报告 + 中场休息 + 自由讨论',
       '第三届，2026 年 12 月 19 日（周六）17:00–24:00',
       '线下：致远学院 204 ClassIn 全球教室',
+      '线上：腾讯会议 232-844-392（密码 123456）',
     ],
     sessions: sessions2027,
   },
@@ -840,7 +841,7 @@ export const venue = {
     },
   ],
   onlineLabel: '线上参会',
-  onlineValue: '线上参会方式与会议号将在会前公布',
+  onlineValue: '腾讯会议 232-844-392（限 50 人） · 密码 123456',
   mapLinks: [
     {
       label: '高德地图',
@@ -878,19 +879,19 @@ export const tiers: {
     tone: 'gold',
     desc: '现场座位 · 中场茶歇 · 自由讨论',
     detail:
-      '12 月 19 日 17:00–24:00，致远学院 204 ClassIn 全球教室。报名请发送邮件至 phyconf@163.com。',
-    cta: '邮件报名',
+      '12 月 19 日 17:00–24:00，致远学院 204 ClassIn 全球教室。无需报名，欢迎直接 walk in。',
+    cta: '邮件咨询',
     featured: true,
-    subject: REGISTRATION_SUBJECT,
+    subject: '参会咨询 - 2027 咯咯物理奇妙夜',
   },
   {
     id: 'online',
     name: '线上参会',
     price: 'FREE',
-    tag: '待公布',
+    tag: '已公布',
     tone: 'volt',
-    desc: '线上同步 · 会前公布参会方式',
-    detail: '线上参会方式与会议号将在会前通过网站和公众号公布。',
+    desc: '线上同步 · 腾讯会议 232-844-392 · 限 50 人',
+    detail: '腾讯会议 232-844-392，密码 123456（限 50 人）；12 月 19 日 17:00–24:00 线上同步。无需报名，直接入会即可。',
     cta: '邮件咨询',
     subject: '线上参会咨询 - 2027 咯咯物理奇妙夜',
   },
@@ -910,8 +911,8 @@ export const tiers: {
 
 export const attend = {
   eyebrow: 'ATTEND',
-  title: '免费，但请让我们知道你要来。',
-  note: '报名与报告申报均通过邮件受理，请发送至 phyconf@163.com。',
+  title: '免费，无需报名，直接来就好。',
+  note: '无需报名，欢迎直接 walk in；想作报告的同学请发送邮件至 phyconf@163.com 申报。',
 }
 
 export const questions = [
@@ -1020,11 +1021,11 @@ export const questions = [
 export const faq = [
   {
     q: '需要报名吗？',
-    a: '需要。活动免费，但请提前登记以便统计人数与准备茶歇。请发送邮件至 phyconf@163.com，主题注明“报名 - 姓名”，我们会回复确认。',
+    a: '不需要。活动免费，无需提前报名，线下直接到场（walk in）即可；线上直接加入腾讯会议 232-844-392（密码 123456）即可。',
   },
   {
     q: '线上怎么参加？',
-    a: '线上参会方式与会议号会在会前公布在网站和公众号；届时按公布的方式参加即可。',
+    a: '线上通过腾讯会议进行：会议号 232-844-392，密码 123456（限 50 人），12 月 19 日 17:00–24:00 同步。无需报名，直接入会即可。',
   },
   {
     q: '报告多长？',
@@ -1047,7 +1048,7 @@ export const faq = [
 export const cta = {
   line: '同一个夜晚，第三届。',
   sub: '把问题带到光下。',
-  primary: { label: '报名参会', href: site.registrationUrl },
+  primary: { label: '欢迎直接 walk in', href: site.registrationUrl },
   secondary: { label: '查看三年议程', href: link('pages/schedule.html') },
 }
 

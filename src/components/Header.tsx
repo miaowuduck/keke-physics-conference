@@ -105,7 +105,7 @@ export function Header({ active = 'home' }: Props) {
               {...externalLink(site.registrationUrl)}
               className="hidden h-10 items-center bg-gold px-4 text-[13px] font-semibold text-night transition-colors hover:bg-golddeep sm:inline-flex"
             >
-              报名参会
+              直接 walk in
             </a>
             <button
               ref={triggerRef}
@@ -180,7 +180,7 @@ export function Header({ active = 'home' }: Props) {
                 onClick={close}
                 className="btn-gold w-full"
               >
-                报名参会
+                直接 walk in
               </a>
             </div>
           </motion.div>

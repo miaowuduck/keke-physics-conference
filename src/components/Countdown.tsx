@@ -108,7 +108,7 @@ export function Countdown() {
               DATE SET · TIME TBA
             </p>
             <p className="mt-2 text-[13px] leading-relaxed text-mute">
-              日期已定：12 月 19 日（周六）。具体时段与地点确定后，这里会更新倒计时。报名请发送邮件至 phyconf@163.com。
+              日期已定：12 月 19 日（周六）。具体时段与地点确定后，这里会更新倒计时。无需报名，欢迎直接 walk in。
             </p>
           </div>
         )}

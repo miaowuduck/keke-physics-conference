@@ -4,8 +4,8 @@
 
 - 活动时间：2026 年 12 月 19 日（周六）17:00–24:00
 - 地点：致远学院 204 ClassIn 全球教室（上海交通大学闵行校区 · 老校园地图中的光彪楼）
-- 线上：待定（会议方式与会议号会前公布）
-- 报名：发送邮件至 <phyconf@163.com>，主题注明“报名 - 姓名”（问卷收集已停止）
+- 线上：腾讯会议 232-844-392（限 50 人），密码 123456
+- 参会：无需报名，欢迎直接 walk in；报告申报发送邮件至 <phyconf@163.com>，主题注明“报告申报 - 姓名”
 
 ## 技术栈
 
@@ -29,11 +29,11 @@ npm run preview  # 预览生产构建
 - `/index.html` — 首页
 - `/pages/schedule.html` — 三年议程（2027 / 2026 / 2024）
 - `/pages/news.html` — 新闻与动态
-- `/pages/news-2026-11-25.html` — 新闻详情（报名启动预热）
+- `/pages/news-2026-11-25.html` — 新闻详情（活动启动预热）
 - `/pages/news-2026-11-26.html` — 新闻详情（第三届徽章发布）
 - `/pages/news-2026-11-28.html` — 新闻详情（活动预热：AI 会取代物理学家吗？）
-- `/pages/news-2026-12-01.html` — 新闻详情（最后召集：报名截止）
-- `/pages/news-2026-12-04.html` — 新闻详情（最后一天：报名问卷关闭）
+- `/pages/news-2026-12-01.html` — 新闻详情（无需报名：欢迎直接 walk in）
+- `/pages/news-2026-12-04.html` — 新闻详情（参会提醒：无需报名，直接 walk in）
 - `/pages/news-2026-12-10.html` — 新闻详情（活动预热：机器学习可以用来做重整化吗？）
 - `/pages/news-2026-12-11.html` — 新闻详情（活动预热：把激光器搬到离子旁边）
 - `/pages/news-2026-12-12.html` — 新闻详情（活动预热：不用光刻机，用光“画”出光子芯片）
@@ -47,7 +47,7 @@ npm run preview  # 预览生产构建
 - **改活动日期**：改 `site.dateISO` / `site.dateEndISO` 与 `site.dateLabel` / `site.dateLong`。首页倒计时、JSON-LD、日历下载都会跟着变。
 - **改地点**：改 `site.venue` / `site.address`、`venue`（会场名、入校路线、地图链接）与 `editions` 中 2027 的 `venue`。校园地图在 `src/components/CampusMap.tsx`。
 - **改校园地图**：几何数据在 `data/guangbiao/`（建筑、运动场、道路、水系、绿地、POI，来自上海交大校园地图）。改动后运行 `python scripts/generate-campus-map.py` 重新生成 `src/content/campusMapData.ts`。
-- **报名方式**：`site.registrationUrl` 已设为报名邮件（`mailto:`，主题“报名 - 姓名”）；文案集中在 `attend` 与 `tiers`。问卷收集已停止，不再使用外部问卷链接。
+- **参会方式**：无需报名，欢迎直接 walk in；`site.registrationUrl` 指向首页参会区（`#attend`），报告申报通过邮件 `phyconf@163.com`（主题“报告申报 - 姓名”）。文案集中在 `attend`、`tiers` 与 `faq`。
 - **公布腾讯会议号**：改 `site.online`，以及 `editions` 中 2027 的 `online`。
 - **上线 2027 议程**：往 `editions` 里 2027 的 `sessions` 数组添加场次，`status` 改为 `past`（或保留 upcoming），议程页会自动出现年份 tab 内容。
 - **换讲者**：改 `speakers`；头像由姓名 + 议题生成，不需要图片。
@@ -83,7 +83,6 @@ npm run preview  # 预览生产构建
 
 ## 待确认 / 占位
 
-- 2027 腾讯会议号与密码
 - **新闻**：内容集中在 `src/content/news.ts`。每条新闻需要：一篇独立 HTML 入口（放在 `pages/`）、在 `newsArticles` 中登记、并在 `vite.config.ts` 的 `rollupOptions.input` 里加入对应 HTML。
 - **新闻图片**：`public/images/news/` 使用 AVIF / WebP / JPEG 三套格式与多尺寸 `srcset`，并优先加载首屏图；新增图片请一并生成压缩版本。
 - **交互图**：`svg` 区块由 `src/components/Figures.tsx` 的 `ArticleFigure` 调度到 `AiFigures` / `RgFigures` / `IonFigures` / `PicFigures`，全部为原生 SVG + React 控件，不加载位图；正文内可一键放大。

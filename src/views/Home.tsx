@@ -470,7 +470,7 @@ function AttendSection() {
   return (
     <section id="attend" className="section-pad border-b-2 border-line">
       <div className="poster-wrap">
-        <SectionHead number="06" title="报名" eyebrow={attend.eyebrow} />
+        <SectionHead number="06" title="参会" eyebrow={attend.eyebrow} />
         <h3 className="mt-8 max-w-3xl display text-[clamp(26px,3.4vw,44px)] font-extrabold leading-tight">
           {attend.title}
         </h3>
