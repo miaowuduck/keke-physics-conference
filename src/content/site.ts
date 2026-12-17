@@ -392,9 +392,8 @@ const sessions2027: Session[] = [
     end: '20:15',
     kind: 'talk',
     topic: 'condensed',
-    titleZh: '周期驱动多体系统：从 Floquet 物理到非平衡相变',
-    titleEn:
-      'Periodically Driven Many-Body Systems: From Floquet Physics to Non-Equilibrium Phase Transitions',
+    titleZh: '非平衡态统计物理与周期驱动系统',
+    titleEn: 'Nonequilibrium Statistical Physics and Periodically Driven Systems',
     speaker: '陈致真',
   },
   {
@@ -432,9 +431,8 @@ const sessions2027: Session[] = [
     end: '21:20',
     kind: 'talk',
     topic: 'astro',
-    titleZh: '强关联量子多体系统：从多体局化到量子蒙特卡洛',
-    titleEn:
-      'Strongly Correlated Quantum Many-Body Systems: From Many-Body Localization to Quantum Monte Carlo',
+    titleZh: '理论凝聚态物理学',
+    titleEn: 'Theoretical Condensed Matter Physics',
     speaker: '李昕易',
   },
   {
