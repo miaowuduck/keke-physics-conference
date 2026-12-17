@@ -320,11 +320,7 @@ function SpeakersSection() {
           eyebrow="VOICES FROM 2027"
         />
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-2xl text-[15px] leading-relaxed text-mute">
-            第三届的八位讲者，来自凝聚态、量子、光子与天体等方向。
-            完整议程已在议程页公布。
-          </p>
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-end">
           <a
             href={mailto('报告申报 - 姓名')}
             className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold underline underline-offset-4"

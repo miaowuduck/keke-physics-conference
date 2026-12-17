@@ -800,7 +800,7 @@ export const editions: Edition[] = [
 ]
 
 export const schedulePage = {
-  meta: ['咯咯物理奇妙夜', '2026.12.19 17:00–24:00', '往届时间为北京时间'],
+  meta: ['咯咯物理奇妙夜', '2026.12.19 17:00–24:00'],
   kicker: 'THREE YEARS',
   word: 'AGENDA',
   titleZh: '议程',

@@ -193,13 +193,10 @@ export function Schedule() {
                 maxFontSize={320}
                 className="text-bone"
               />
-              <div className="mt-6 flex flex-col gap-4 border-t-2 border-line pt-6 md:flex-row md:items-end md:justify-between">
+              <div className="mt-6 border-t-2 border-line pt-6">
                 <h2 className="display text-[clamp(28px,4vw,48px)] font-extrabold leading-none">
                   {schedulePage.titleZh}
                 </h2>
-                <p className="max-w-2xl text-[14px] leading-relaxed text-mute">
-                  {schedulePage.intro}
-                </p>
               </div>
             </div>
           </div>
@@ -303,15 +300,6 @@ export function Schedule() {
           </div>
 
           <div className="poster-wrap py-10 md:py-14">
-            <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[14px] leading-relaxed text-mute">
-                {edition.intro}
-              </p>
-              <p className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.1em] text-mute">
-                {edition.dateLabel} · {edition.online}
-              </p>
-            </div>
-
             {edition.sessions.length === 0 ? (
               <div
                 id="session-list"
